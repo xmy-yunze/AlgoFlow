@@ -49,8 +49,9 @@ test('无候选和候选全部完成均安全返回空；单候选允许重复',
   const state = initialState(); state.completedIds = problems.map(p => p.id)
   assert.equal(ensureDaily(state, '2026-11-07').daily, null)
   assert.equal(drawRandom({}, state.completedIds), null)
-  const one = drawRandom({ topicId: 'union-find', difficulty: '基础' }, [])
-  assert.equal(drawRandom({ topicId: 'union-find', difficulty: '基础' }, [], one.id).id, one.id)
+  const bank = [problems.find(p => p.id === 'LUOGU:P3367')]
+  const one = drawRandom({ topicId: 'union-find', difficulty: '基础' }, [], '', Math.random, bank)
+  assert.equal(drawRandom({ topicId: 'union-find', difficulty: '基础' }, [], one.id, Math.random, bank).id, one.id)
 })
 test('本地日期使用设备日历日期，跨月和跨年无 UTC 偏移', () => {
   assert.equal(localDate(new Date(2026, 0, 1, 0, 1)), '2026-01-01')
