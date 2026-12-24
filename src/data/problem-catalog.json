@@ -27455,5 +27455,3597 @@
     "difficulty": "挑战",
     "focus": "练习贪心与思维、排序相关的建模、边界和实现。",
     "url": "https://leetcode.cn/problems/minimum-initial-energy-to-finish-tasks/"
+  },
+  {
+    "id": "LEETCODE:3674",
+    "platform": "LeetCode",
+    "externalId": "3420",
+    "title": "统计 K 次操作以内得到非递减子数组的数目",
+    "leafTopicIds": [
+      "stack",
+      "segment-tree",
+      "queue"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "segment-tree",
+      "queue"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习栈、线段树、队列相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-non-decreasing-subarrays-after-k-operations/"
+  },
+  {
+    "id": "LEETCODE:3600",
+    "platform": "LeetCode",
+    "externalId": "3304",
+    "title": "找出第 K 个字符 I",
+    "leafTopicIds": [
+      "bitwise",
+      "recursion",
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "search",
+      "recursion",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习位运算、递归、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-the-k-th-character-in-string-game-i/"
+  },
+  {
+    "id": "LEETCODE:3733",
+    "platform": "LeetCode",
+    "externalId": "3459",
+    "title": "最长 V 形对角线段的长度",
+    "leafTopicIds": [
+      "memoization"
+    ],
+    "topicIds": [
+      "dp",
+      "memoization"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习记忆化搜索相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/length-of-longest-v-shaped-diagonal-segment/"
+  },
+  {
+    "id": "LEETCODE:3784",
+    "platform": "LeetCode",
+    "externalId": "3485",
+    "title": "删除元素后 K 个字符串的最长公共前缀",
+    "leafTopicIds": [
+      "trie"
+    ],
+    "topicIds": [
+      "strings",
+      "trie"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习字典树相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/longest-common-prefix-of-k-strings-after-removal/"
+  },
+  {
+    "id": "LEETCODE:3772",
+    "platform": "LeetCode",
+    "externalId": "3510",
+    "title": "移除最小数对使数组有序 II",
+    "leafTopicIds": [
+      "hash-table",
+      "linked-list",
+      "simulation",
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "linked-list",
+      "basics",
+      "simulation",
+      "heap"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习哈希表、链表、模拟、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-pair-removal-to-sort-array-ii/"
+  },
+  {
+    "id": "LEETCODE:3680",
+    "platform": "LeetCode",
+    "externalId": "3378",
+    "title": "统计最小公倍数图中的连通块数目",
+    "leafTopicIds": [
+      "union-find",
+      "hash-table"
+    ],
+    "topicIds": [
+      "data-structures",
+      "union-find",
+      "hash-table"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习并查集、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-connected-components-in-lcm-graph/"
+  },
+  {
+    "id": "LEETCODE:3579",
+    "platform": "LeetCode",
+    "externalId": "3309",
+    "title": "连接二进制表示可形成的最大数值",
+    "leafTopicIds": [
+      "bitwise",
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-possible-number-by-binary-concatenation/"
+  },
+  {
+    "id": "LEETCODE:3584",
+    "platform": "LeetCode",
+    "externalId": "3302",
+    "title": "字典序最小的合法序列",
+    "leafTopicIds": [
+      "greedy",
+      "two-pointers"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-the-lexicographically-smallest-valid-sequence/"
+  },
+  {
+    "id": "LEETCODE:3613",
+    "platform": "LeetCode",
+    "externalId": "3387",
+    "title": "两天自由外汇交易后的最大货币数",
+    "leafTopicIds": [
+      "bfs"
+    ],
+    "topicIds": [
+      "search",
+      "bfs"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-amount-after-two-days-of-conversions/"
+  },
+  {
+    "id": "LEETCODE:3583",
+    "platform": "LeetCode",
+    "externalId": "3312",
+    "title": "查询排序后的最大公约数",
+    "leafTopicIds": [
+      "hash-table",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习哈希表、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/sorted-gcd-pair-queries/"
+  },
+  {
+    "id": "LEETCODE:935",
+    "platform": "LeetCode",
+    "externalId": "899",
+    "title": "有序队列",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/orderly-queue/"
+  },
+  {
+    "id": "LEETCODE:3827",
+    "platform": "LeetCode",
+    "externalId": "3508",
+    "title": "设计路由器",
+    "leafTopicIds": [
+      "queue",
+      "hash-table",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "queue",
+      "hash-table",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习队列、哈希表、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/implement-router/"
+  },
+  {
+    "id": "LEETCODE:3601",
+    "platform": "LeetCode",
+    "externalId": "3307",
+    "title": "找出第 K 个字符 II",
+    "leafTopicIds": [
+      "bitwise",
+      "recursion"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "search",
+      "recursion"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算、递归相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-the-k-th-character-in-string-game-ii/"
+  },
+  {
+    "id": "LEETCODE:3681",
+    "platform": "LeetCode",
+    "externalId": "3380",
+    "title": "用点构造面积最大的矩形 I",
+    "leafTopicIds": [
+      "segment-tree",
+      "enumeration",
+      "sorting"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "enumeration",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习线段树、枚举、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-area-rectangle-with-point-constraints-i/"
+  },
+  {
+    "id": "LEETCODE:100197",
+    "platform": "LeetCode",
+    "externalId": "面试题 08.01",
+    "title": "三步问题",
+    "leafTopicIds": [
+      "memoization"
+    ],
+    "topicIds": [
+      "dp",
+      "memoization"
+    ],
+    "difficulty": "基础",
+    "focus": "练习记忆化搜索相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/three-steps-problem-lcci/"
+  },
+  {
+    "id": "LEETCODE:3905",
+    "platform": "LeetCode",
+    "externalId": "3597",
+    "title": "分割字符串",
+    "leafTopicIds": [
+      "trie",
+      "hash-table",
+      "simulation"
+    ],
+    "topicIds": [
+      "strings",
+      "trie",
+      "data-structures",
+      "hash-table",
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习字典树、哈希表、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/partition-string/"
+  },
+  {
+    "id": "LEETCODE:3773",
+    "platform": "LeetCode",
+    "externalId": "3507",
+    "title": "移除最小数对使数组有序 I",
+    "leafTopicIds": [
+      "hash-table",
+      "linked-list",
+      "simulation",
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "linked-list",
+      "basics",
+      "simulation",
+      "heap"
+    ],
+    "difficulty": "基础",
+    "focus": "练习哈希表、链表、模拟、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-pair-removal-to-sort-array-i/"
+  },
+  {
+    "id": "LEETCODE:3809",
+    "platform": "LeetCode",
+    "externalId": "3493",
+    "title": "属性图",
+    "leafTopicIds": [
+      "bfs",
+      "union-find",
+      "hash-table"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "union-find",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）、并查集、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/properties-graph/"
+  },
+  {
+    "id": "LEETCODE:3634",
+    "platform": "LeetCode",
+    "externalId": "3412",
+    "title": "计算字符串的镜像分数",
+    "leafTopicIds": [
+      "stack",
+      "hash-table",
+      "simulation"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "hash-table",
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈、哈希表、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-mirror-score-of-a-string/"
+  },
+  {
+    "id": "LEETCODE:3643",
+    "platform": "LeetCode",
+    "externalId": "3356",
+    "title": "零数组变换 II",
+    "leafTopicIds": [
+      "two-pointers",
+      "binary-search"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习双指针、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/zero-array-transformation-ii/"
+  },
+  {
+    "id": "LEETCODE:1804",
+    "platform": "LeetCode",
+    "externalId": "1702",
+    "title": "修改后的最大二进制字符串",
+    "leafTopicIds": [
+      "greedy"
+    ],
+    "topicIds": [
+      "greedy"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-binary-string-after-change/"
+  },
+  {
+    "id": "LEETCODE:3835",
+    "platform": "LeetCode",
+    "externalId": "3578",
+    "title": "统计极差最大为 K 的分割方式数",
+    "leafTopicIds": [
+      "queue"
+    ],
+    "topicIds": [
+      "data-structures",
+      "queue"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习队列相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-partitions-with-max-min-difference-at-most-k/"
+  },
+  {
+    "id": "LEETCODE:3799",
+    "platform": "LeetCode",
+    "externalId": "3483",
+    "title": "不同三位偶数的数目",
+    "leafTopicIds": [
+      "recursion",
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "search",
+      "recursion",
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "基础",
+    "focus": "练习递归、哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/unique-3-digit-even-numbers/"
+  },
+  {
+    "id": "LEETCODE:3688",
+    "platform": "LeetCode",
+    "externalId": "3410",
+    "title": "删除所有值为某个元素后的最大子数组和",
+    "leafTopicIds": [
+      "segment-tree",
+      "hash-table"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "hash-table"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-subarray-sum-after-removing-all-occurrences-of-one-element/"
+  },
+  {
+    "id": "LEETCODE:100163",
+    "platform": "LeetCode",
+    "externalId": "面试题 02.01",
+    "title": "移除重复节点",
+    "leafTopicIds": [
+      "hash-table",
+      "linked-list",
+      "two-pointers"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "linked-list",
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "基础",
+    "focus": "练习哈希表、链表、双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/remove-duplicate-node-lcci/"
+  },
+  {
+    "id": "LEETCODE:3823",
+    "platform": "LeetCode",
+    "externalId": "3619",
+    "title": "总价值可以被 K 整除的岛屿数目",
+    "leafTopicIds": [
+      "bfs",
+      "union-find"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "union-find"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）、并查集相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-islands-with-total-value-divisible-by-k/"
+  },
+  {
+    "id": "LEETCODE:3725",
+    "platform": "LeetCode",
+    "externalId": "3430",
+    "title": "最多 K 个元素的子数组的最值之和",
+    "leafTopicIds": [
+      "stack"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习栈相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays/"
+  },
+  {
+    "id": "LEETCODE:3592",
+    "platform": "LeetCode",
+    "externalId": "3321",
+    "title": "计算子数组的 x-sum II",
+    "leafTopicIds": [
+      "hash-table",
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "heap"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习哈希表、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-x-sum-of-all-k-long-subarrays-ii/"
+  },
+  {
+    "id": "LEETCODE:1805",
+    "platform": "LeetCode",
+    "externalId": "1703",
+    "title": "得到连续 K 个 1 的最少相邻交换次数",
+    "leafTopicIds": [
+      "greedy"
+    ],
+    "topicIds": [
+      "greedy"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-adjacent-swaps-for-k-consecutive-ones/"
+  },
+  {
+    "id": "LEETCODE:974",
+    "platform": "LeetCode",
+    "externalId": "937",
+    "title": "重新排列日志文件",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/reorder-data-in-log-files/"
+  },
+  {
+    "id": "LEETCODE:3907",
+    "platform": "LeetCode",
+    "externalId": "3589",
+    "title": "计数质数间隔平衡子数组",
+    "leafTopicIds": [
+      "queue"
+    ],
+    "topicIds": [
+      "data-structures",
+      "queue"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习队列相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-prime-gap-balanced-subarrays/"
+  },
+  {
+    "id": "LEETCODE:3843",
+    "platform": "LeetCode",
+    "externalId": "3566",
+    "title": "等积子集的划分方案",
+    "leafTopicIds": [
+      "bitwise",
+      "recursion",
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "search",
+      "recursion",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算、递归、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/partition-array-into-two-equal-product-subsets/"
+  },
+  {
+    "id": "LEETCODE:3689",
+    "platform": "LeetCode",
+    "externalId": "3382",
+    "title": "用点构造面积最大的矩形 II",
+    "leafTopicIds": [
+      "segment-tree",
+      "sorting"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-area-rectangle-with-point-constraints-ii/"
+  },
+  {
+    "id": "LEETCODE:100164",
+    "platform": "LeetCode",
+    "externalId": "面试题 02.06",
+    "title": "回文链表",
+    "leafTopicIds": [
+      "stack",
+      "recursion",
+      "linked-list",
+      "two-pointers"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "search",
+      "recursion",
+      "linked-list",
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "基础",
+    "focus": "练习栈、递归、链表、双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/palindrome-linked-list-lcci/"
+  },
+  {
+    "id": "LEETCODE:3838",
+    "platform": "LeetCode",
+    "externalId": "3532",
+    "title": "针对图的路径存在性查询 I",
+    "leafTopicIds": [
+      "union-find",
+      "hash-table",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "union-find",
+      "hash-table",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习并查集、哈希表、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/path-existence-queries-in-a-graph-i/"
+  },
+  {
+    "id": "LEETCODE:3610",
+    "platform": "LeetCode",
+    "externalId": "3318",
+    "title": "计算子数组的 x-sum I",
+    "leafTopicIds": [
+      "hash-table",
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "heap"
+    ],
+    "difficulty": "基础",
+    "focus": "练习哈希表、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-x-sum-of-all-k-long-subarrays-i/"
+  },
+  {
+    "id": "LEETCODE:3633",
+    "platform": "LeetCode",
+    "externalId": "3372",
+    "title": "连接两棵树后最大目标节点数目 I",
+    "leafTopicIds": [
+      "bfs"
+    ],
+    "topicIds": [
+      "search",
+      "bfs"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-the-number-of-target-nodes-after-connecting-trees-i/"
+  },
+  {
+    "id": "LEETCODE:1807",
+    "platform": "LeetCode",
+    "externalId": "1689",
+    "title": "十-二进制数的最少数目",
+    "leafTopicIds": [
+      "greedy"
+    ],
+    "topicIds": [
+      "greedy"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/partitioning-into-minimum-number-of-deci-binary-numbers/"
+  },
+  {
+    "id": "LEETCODE:100170",
+    "platform": "LeetCode",
+    "externalId": "面试题 03.04",
+    "title": "化栈为队",
+    "leafTopicIds": [
+      "stack",
+      "queue"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "queue"
+    ],
+    "difficulty": "基础",
+    "focus": "练习栈、队列相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/implement-queue-using-stacks-lcci/"
+  },
+  {
+    "id": "LEETCODE:3775",
+    "platform": "LeetCode",
+    "externalId": "3454",
+    "title": "分割正方形 II",
+    "leafTopicIds": [
+      "segment-tree",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/separate-squares-ii/"
+  },
+  {
+    "id": "LEETCODE:100167",
+    "platform": "LeetCode",
+    "externalId": "面试题 02.07",
+    "title": "链表相交",
+    "leafTopicIds": [
+      "hash-table",
+      "linked-list",
+      "two-pointers"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "linked-list",
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "基础",
+    "focus": "练习哈希表、链表、双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/intersection-of-two-linked-lists-lcci/"
+  },
+  {
+    "id": "LEETCODE:3863",
+    "platform": "LeetCode",
+    "externalId": "3607",
+    "title": "电网维护",
+    "leafTopicIds": [
+      "bfs",
+      "union-find",
+      "hash-table",
+      "heap"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "union-find",
+      "hash-table",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）、并查集、哈希表、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/power-grid-maintenance/"
+  },
+  {
+    "id": "LEETCODE:3594",
+    "platform": "LeetCode",
+    "externalId": "3371",
+    "title": "识别数组中的最大异常值",
+    "leafTopicIds": [
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/identify-the-largest-outlier-in-an-array/"
+  },
+  {
+    "id": "LEETCODE:3605",
+    "platform": "LeetCode",
+    "externalId": "3314",
+    "title": "构造最小位运算数组 I",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "基础",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/construct-the-minimum-bitwise-array-i/"
+  },
+  {
+    "id": "LEETCODE:1829",
+    "platform": "LeetCode",
+    "externalId": "1710",
+    "title": "卡车上的最大单元数",
+    "leafTopicIds": [
+      "greedy",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "基础",
+    "focus": "练习贪心与思维、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-units-on-a-truck/"
+  },
+  {
+    "id": "LEETCODE:100228",
+    "platform": "LeetCode",
+    "externalId": "面试题 03.06",
+    "title": "动物收容所",
+    "leafTopicIds": [
+      "queue"
+    ],
+    "topicIds": [
+      "data-structures",
+      "queue"
+    ],
+    "difficulty": "基础",
+    "focus": "练习队列相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/animal-shelter-lcci/"
+  },
+  {
+    "id": "LEETCODE:100188",
+    "platform": "LeetCode",
+    "externalId": "面试题 02.05",
+    "title": "链表求和",
+    "leafTopicIds": [
+      "recursion",
+      "linked-list"
+    ],
+    "topicIds": [
+      "search",
+      "recursion",
+      "data-structures",
+      "linked-list"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习递归、链表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/sum-lists-lcci/"
+  },
+  {
+    "id": "LEETCODE:3789",
+    "platform": "LeetCode",
+    "externalId": "3480",
+    "title": "删除一个冲突对后最大子数组数目",
+    "leafTopicIds": [
+      "segment-tree",
+      "enumeration"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-subarrays-after-removing-one-conflicting-pair/"
+  },
+  {
+    "id": "LEETCODE:3881",
+    "platform": "LeetCode",
+    "externalId": "3613",
+    "title": "最小化连通分量的最大成本",
+    "leafTopicIds": [
+      "union-find",
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "data-structures",
+      "union-find",
+      "basics",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习并查集、二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimize-maximum-component-cost/"
+  },
+  {
+    "id": "LEETCODE:3738",
+    "platform": "LeetCode",
+    "externalId": "3523",
+    "title": "非递减数组的最大长度",
+    "leafTopicIds": [
+      "stack",
+      "greedy"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "greedy"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈、贪心与思维相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/make-array-non-decreasing/"
+  },
+  {
+    "id": "LEETCODE:3627",
+    "platform": "LeetCode",
+    "externalId": "3341",
+    "title": "到达最后一个房间的最少时间 I",
+    "leafTopicIds": [
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-minimum-time-to-reach-last-room-i/"
+  },
+  {
+    "id": "LEETCODE:3616",
+    "platform": "LeetCode",
+    "externalId": "3354",
+    "title": "使数组元素等于零",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/make-array-elements-equal-to-zero/"
+  },
+  {
+    "id": "LEETCODE:3647",
+    "platform": "LeetCode",
+    "externalId": "3362",
+    "title": "零数组变换 III",
+    "leafTopicIds": [
+      "greedy",
+      "two-pointers",
+      "sorting",
+      "heap"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "two-pointers",
+      "sorting",
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、双指针、排序、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/zero-array-transformation-iii/"
+  },
+  {
+    "id": "LEETCODE:3645",
+    "platform": "LeetCode",
+    "externalId": "3373",
+    "title": "连接两棵树后最大目标节点数目 II",
+    "leafTopicIds": [
+      "bfs"
+    ],
+    "topicIds": [
+      "search",
+      "bfs"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习广度优先搜索（BFS）相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-the-number-of-target-nodes-after-connecting-trees-ii/"
+  },
+  {
+    "id": "LEETCODE:3611",
+    "platform": "LeetCode",
+    "externalId": "3315",
+    "title": "构造最小位运算数组 II",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/construct-the-minimum-bitwise-array-ii/"
+  },
+  {
+    "id": "LEETCODE:100199",
+    "platform": "LeetCode",
+    "externalId": "面试题 08.05",
+    "title": "递归乘法",
+    "leafTopicIds": [
+      "bitwise",
+      "recursion"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "search",
+      "recursion"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算、递归相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/recursive-mulitply-lcci/"
+  },
+  {
+    "id": "LEETCODE:3790",
+    "platform": "LeetCode",
+    "externalId": "3477",
+    "title": "水果成篮 II",
+    "leafTopicIds": [
+      "segment-tree",
+      "binary-search",
+      "simulation"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "binary-search",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习线段树、二分、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/fruits-into-baskets-ii/"
+  },
+  {
+    "id": "LEETCODE:100168",
+    "platform": "LeetCode",
+    "externalId": "面试题 02.08",
+    "title": "环路检测",
+    "leafTopicIds": [
+      "hash-table",
+      "linked-list",
+      "two-pointers"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "linked-list",
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、链表、双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/linked-list-cycle-lcci/"
+  },
+  {
+    "id": "LEETCODE:3902",
+    "platform": "LeetCode",
+    "externalId": "3600",
+    "title": "升级后最大生成树稳定性",
+    "leafTopicIds": [
+      "greedy",
+      "union-find",
+      "binary-search"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "union-find",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、并查集、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-spanning-tree-stability-with-upgrades/"
+  },
+  {
+    "id": "LEETCODE:3626",
+    "platform": "LeetCode",
+    "externalId": "3345",
+    "title": "最小可整除数位乘积 I",
+    "leafTopicIds": [
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "基础",
+    "focus": "练习枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/smallest-divisible-digit-product-i/"
+  },
+  {
+    "id": "LEETCODE:3834",
+    "platform": "LeetCode",
+    "externalId": "3542",
+    "title": "将所有元素变为 0 的最少操作次数",
+    "leafTopicIds": [
+      "stack",
+      "greedy",
+      "hash-table"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "greedy",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈、贪心与思维、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-operations-to-convert-all-elements-to-zero/"
+  },
+  {
+    "id": "LEETCODE:3649",
+    "platform": "LeetCode",
+    "externalId": "3376",
+    "title": "破解锁的最少时间 I",
+    "leafTopicIds": [
+      "bitwise",
+      "bfs"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "search",
+      "bfs"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算、广度优先搜索（BFS）相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-time-to-break-locks-i/"
+  },
+  {
+    "id": "LEETCODE:3791",
+    "platform": "LeetCode",
+    "externalId": "3479",
+    "title": "水果成篮 III",
+    "leafTopicIds": [
+      "segment-tree",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习线段树、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/fruits-into-baskets-iii/"
+  },
+  {
+    "id": "LEETCODE:100175",
+    "platform": "LeetCode",
+    "externalId": "面试题 04.03",
+    "title": "特定深度节点链表",
+    "leafTopicIds": [
+      "bfs",
+      "linked-list"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "linked-list"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）、链表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/list-of-depth-lcci/"
+  },
+  {
+    "id": "LEETCODE:3908",
+    "platform": "LeetCode",
+    "externalId": "3608",
+    "title": "包含 K 个连通分量需要的最小时间",
+    "leafTopicIds": [
+      "union-find",
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "data-structures",
+      "union-find",
+      "basics",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习并查集、二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-time-for-k-connected-components/"
+  },
+  {
+    "id": "LEETCODE:3638",
+    "platform": "LeetCode",
+    "externalId": "3389",
+    "title": "使字符频率相等的最少操作次数",
+    "leafTopicIds": [
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-operations-to-make-character-frequencies-equal/"
+  },
+  {
+    "id": "LEETCODE:3860",
+    "platform": "LeetCode",
+    "externalId": "3561",
+    "title": "移除相邻字符",
+    "leafTopicIds": [
+      "stack",
+      "simulation"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/resulting-string-after-adjacent-removals/"
+  },
+  {
+    "id": "LEETCODE:3628",
+    "platform": "LeetCode",
+    "externalId": "3342",
+    "title": "到达最后一个房间的最少时间 II",
+    "leafTopicIds": [
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-minimum-time-to-reach-last-room-ii/"
+  },
+  {
+    "id": "LEETCODE:3683",
+    "platform": "LeetCode",
+    "externalId": "3403",
+    "title": "从盒子中找出字典序最大的字符串 I",
+    "leafTopicIds": [
+      "two-pointers",
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习双指针、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-the-lexicographically-largest-string-from-the-box-i/"
+  },
+  {
+    "id": "LEETCODE:3804",
+    "platform": "LeetCode",
+    "externalId": "3501",
+    "title": "操作后最大活跃区段数 II",
+    "leafTopicIds": [
+      "segment-tree",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-active-section-with-trade-ii/"
+  },
+  {
+    "id": "LEETCODE:100187",
+    "platform": "LeetCode",
+    "externalId": "面试题 02.03",
+    "title": "删除中间节点",
+    "leafTopicIds": [
+      "linked-list"
+    ],
+    "topicIds": [
+      "data-structures",
+      "linked-list"
+    ],
+    "difficulty": "基础",
+    "focus": "练习链表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/delete-middle-node-lcci/"
+  },
+  {
+    "id": "LEETCODE:3983",
+    "platform": "LeetCode",
+    "externalId": "3666",
+    "title": "使二进制字符串全为 1 的最少操作次数",
+    "leafTopicIds": [
+      "bfs",
+      "union-find"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "union-find"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习广度优先搜索（BFS）、并查集相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-operations-to-equalize-binary-string/"
+  },
+  {
+    "id": "LEETCODE:3954",
+    "platform": "LeetCode",
+    "externalId": "3638",
+    "title": "平衡装运的最大数量",
+    "leafTopicIds": [
+      "stack",
+      "greedy"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "greedy"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈、贪心与思维相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-balanced-shipments/"
+  },
+  {
+    "id": "LEETCODE:3655",
+    "platform": "LeetCode",
+    "externalId": "3377",
+    "title": "使两个整数相等的数位操作",
+    "leafTopicIds": [
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/digit-operations-to-make-two-integers-equal/"
+  },
+  {
+    "id": "LEETCODE:3625",
+    "platform": "LeetCode",
+    "externalId": "3360",
+    "title": "移除石头游戏",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/stone-removal-game/"
+  },
+  {
+    "id": "LEETCODE:3692",
+    "platform": "LeetCode",
+    "externalId": "3455",
+    "title": "最短匹配子字符串",
+    "leafTopicIds": [
+      "two-pointers",
+      "binary-search"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习双指针、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/shortest-matching-substring/"
+  },
+  {
+    "id": "LEETCODE:3659",
+    "platform": "LeetCode",
+    "externalId": "3393",
+    "title": "统计异或值为给定值的路径数目",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-paths-with-the-given-xor-value/"
+  },
+  {
+    "id": "LEETCODE:976",
+    "platform": "LeetCode",
+    "externalId": "939",
+    "title": "最小面积矩形",
+    "leafTopicIds": [
+      "hash-table",
+      "sorting"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-area-rectangle/"
+  },
+  {
+    "id": "LEETCODE:3829",
+    "platform": "LeetCode",
+    "externalId": "3515",
+    "title": "带权树中的最短路径",
+    "leafTopicIds": [
+      "segment-tree"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/shortest-path-in-a-weighted-tree/"
+  },
+  {
+    "id": "LEETCODE:100195",
+    "platform": "LeetCode",
+    "externalId": "面试题 03.03",
+    "title": "堆盘子",
+    "leafTopicIds": [
+      "stack",
+      "linked-list"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "linked-list"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈、链表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/stack-of-plates-lcci/"
+  },
+  {
+    "id": "LEETCODE:4010",
+    "platform": "LeetCode",
+    "externalId": "3695",
+    "title": "交换元素后的最大交替和",
+    "leafTopicIds": [
+      "greedy",
+      "union-find",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "union-find",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、并查集、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-alternating-sum-using-swaps/"
+  },
+  {
+    "id": "LEETCODE:3690",
+    "platform": "LeetCode",
+    "externalId": "3398",
+    "title": "字符相同的最短子字符串 I",
+    "leafTopicIds": [
+      "binary-search",
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习二分、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/smallest-substring-with-identical-characters-i/"
+  },
+  {
+    "id": "LEETCODE:3678",
+    "platform": "LeetCode",
+    "externalId": "3408",
+    "title": "设计任务管理器",
+    "leafTopicIds": [
+      "hash-table",
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/design-task-manager/"
+  },
+  {
+    "id": "LEETCODE:3651",
+    "platform": "LeetCode",
+    "externalId": "3379",
+    "title": "转换数组",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/transformed-array/"
+  },
+  {
+    "id": "LEETCODE:3755",
+    "platform": "LeetCode",
+    "externalId": "3584",
+    "title": "子序列首尾元素的最大乘积",
+    "leafTopicIds": [
+      "two-pointers"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/"
+  },
+  {
+    "id": "LEETCODE:3720",
+    "platform": "LeetCode",
+    "externalId": "3419",
+    "title": "图的最大边权的最小值",
+    "leafTopicIds": [
+      "bfs",
+      "binary-search"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimize-the-maximum-edge-weight-of-graph/"
+  },
+  {
+    "id": "LEETCODE:3676",
+    "platform": "LeetCode",
+    "externalId": "3370",
+    "title": "仅含置位位的最小整数",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "基础",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/smallest-number-with-all-set-bits/"
+  },
+  {
+    "id": "LEETCODE:3840",
+    "platform": "LeetCode",
+    "externalId": "3525",
+    "title": "求出数组的 X 值 II",
+    "leafTopicIds": [
+      "segment-tree"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-x-value-of-array-ii/"
+  },
+  {
+    "id": "LEETCODE:4035",
+    "platform": "LeetCode",
+    "externalId": "3710",
+    "title": "最大划分因子",
+    "leafTopicIds": [
+      "bfs",
+      "union-find",
+      "binary-search"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "union-find",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习广度优先搜索（BFS）、并查集、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-partition-factor/"
+  },
+  {
+    "id": "LEETCODE:3699",
+    "platform": "LeetCode",
+    "externalId": "3404",
+    "title": "统计特殊子序列的数目",
+    "leafTopicIds": [
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-special-subsequences/"
+  },
+  {
+    "id": "LEETCODE:4000",
+    "platform": "LeetCode",
+    "externalId": "3676",
+    "title": "碗子数组的数目",
+    "leafTopicIds": [
+      "stack"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-bowl-subarrays/"
+  },
+  {
+    "id": "LEETCODE:3717",
+    "platform": "LeetCode",
+    "externalId": "3505",
+    "title": "使 K 个子数组内元素相等的最少操作数",
+    "leafTopicIds": [
+      "hash-table",
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "heap"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习哈希表、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-operations-to-make-elements-within-k-subarrays-equal/"
+  },
+  {
+    "id": "LEETCODE:3708",
+    "platform": "LeetCode",
+    "externalId": "3417",
+    "title": "跳过交替单元格的之字形遍历",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/zigzag-grid-traversal-with-skip/"
+  },
+  {
+    "id": "LEETCODE:3793",
+    "platform": "LeetCode",
+    "externalId": "3503",
+    "title": "子字符串连接后的最长回文串 I",
+    "leafTopicIds": [
+      "two-pointers",
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习双指针、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/longest-palindrome-after-substring-concatenation-i/"
+  },
+  {
+    "id": "LEETCODE:3697",
+    "platform": "LeetCode",
+    "externalId": "3444",
+    "title": "使数组包含目标值倍数的最少增量",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-increments-for-target-multiples-in-an-array/"
+  },
+  {
+    "id": "LEETCODE:1094",
+    "platform": "LeetCode",
+    "externalId": "1030",
+    "title": "距离顺序排列矩阵单元格",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "基础",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/matrix-cells-in-distance-order/"
+  },
+  {
+    "id": "LEETCODE:3878",
+    "platform": "LeetCode",
+    "externalId": "3569",
+    "title": "分割数组后不同质数的最大数目",
+    "leafTopicIds": [
+      "segment-tree",
+      "hash-table"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "hash-table"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-count-of-distinct-primes-after-split/"
+  },
+  {
+    "id": "LEETCODE:4019",
+    "platform": "LeetCode",
+    "externalId": "3703",
+    "title": "移除K-平衡子字符串",
+    "leafTopicIds": [
+      "stack",
+      "simulation"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack",
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/remove-k-balanced-substrings/"
+  },
+  {
+    "id": "LEETCODE:3759",
+    "platform": "LeetCode",
+    "externalId": "3478",
+    "title": "选出和最大的 K 个元素",
+    "leafTopicIds": [
+      "sorting",
+      "heap"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting",
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习排序、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/choose-k-elements-with-maximum-sum/"
+  },
+  {
+    "id": "LEETCODE:3808",
+    "platform": "LeetCode",
+    "externalId": "3504",
+    "title": "子字符串连接后的最长回文串 II",
+    "leafTopicIds": [
+      "two-pointers"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/longest-palindrome-after-substring-concatenation-ii/"
+  },
+  {
+    "id": "LEETCODE:3729",
+    "platform": "LeetCode",
+    "externalId": "3528",
+    "title": "单位转换 I",
+    "leafTopicIds": [
+      "bfs"
+    ],
+    "topicIds": [
+      "search",
+      "bfs"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/unit-conversion-i/"
+  },
+  {
+    "id": "LEETCODE:3713",
+    "platform": "LeetCode",
+    "externalId": "3435",
+    "title": "最短公共超序列的字母出现频率",
+    "leafTopicIds": [
+      "bitwise",
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/frequencies-of-shortest-supersequences/"
+  },
+  {
+    "id": "LEETCODE:1834",
+    "platform": "LeetCode",
+    "externalId": "1733",
+    "title": "需要教语言的最少人数",
+    "leafTopicIds": [
+      "greedy",
+      "hash-table"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-number-of-people-to-teach/"
+  },
+  {
+    "id": "LEETCODE:3920",
+    "platform": "LeetCode",
+    "externalId": "3605",
+    "title": "数组的最小稳定性因子",
+    "leafTopicIds": [
+      "greedy",
+      "segment-tree",
+      "binary-search"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "segment-tree",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、线段树、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-stability-factor-of-array/"
+  },
+  {
+    "id": "LEETCODE:100169",
+    "platform": "LeetCode",
+    "externalId": "面试题 03.02",
+    "title": "栈的最小值",
+    "leafTopicIds": [
+      "stack"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack"
+    ],
+    "difficulty": "基础",
+    "focus": "练习栈相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/min-stack-lcci/"
+  },
+  {
+    "id": "LEETCODE:3764",
+    "platform": "LeetCode",
+    "externalId": "3462",
+    "title": "提取至多 K 个元素的最大总和",
+    "leafTopicIds": [
+      "greedy",
+      "sorting",
+      "heap"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "sorting",
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、排序、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-sum-with-at-most-k-elements/"
+  },
+  {
+    "id": "LEETCODE:3721",
+    "platform": "LeetCode",
+    "externalId": "3433",
+    "title": "统计用户被提及情况",
+    "leafTopicIds": [
+      "sorting",
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习排序、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/count-mentions-per-user/"
+  },
+  {
+    "id": "LEETCODE:3852",
+    "platform": "LeetCode",
+    "externalId": "3534",
+    "title": "针对图的路径存在性查询 II",
+    "leafTopicIds": [
+      "greedy",
+      "bitwise",
+      "two-pointers",
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "bitwise",
+      "two-pointers",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、位运算、双指针、二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/path-existence-queries-in-a-graph-ii/"
+  },
+  {
+    "id": "LEETCODE:3837",
+    "platform": "LeetCode",
+    "externalId": "3552",
+    "title": "网格传送门旅游",
+    "leafTopicIds": [
+      "bfs",
+      "hash-table"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/grid-teleportation-traversal/"
+  },
+  {
+    "id": "LEETCODE:3941",
+    "platform": "LeetCode",
+    "externalId": "3624",
+    "title": "位计数深度为 K 的整数数目 II",
+    "leafTopicIds": [
+      "segment-tree"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/number-of-integers-with-popcount-depth-equal-to-k-ii/"
+  },
+  {
+    "id": "LEETCODE:3702",
+    "platform": "LeetCode",
+    "externalId": "3411",
+    "title": "最长乘积等价子数组",
+    "leafTopicIds": [
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "基础",
+    "focus": "练习枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-subarray-with-equal-products/"
+  },
+  {
+    "id": "LEETCODE:100172",
+    "platform": "LeetCode",
+    "externalId": "面试题 03.01",
+    "title": "三合一",
+    "leafTopicIds": [
+      "stack"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack"
+    ],
+    "difficulty": "基础",
+    "focus": "练习栈相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/three-in-one-lcci/"
+  },
+  {
+    "id": "LEETCODE:3887",
+    "platform": "LeetCode",
+    "externalId": "3650",
+    "title": "边反转的最小路径总成本",
+    "leafTopicIds": [
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-cost-path-with-edge-reversals/"
+  },
+  {
+    "id": "LEETCODE:3732",
+    "platform": "LeetCode",
+    "externalId": "3522",
+    "title": "执行指令后的得分",
+    "leafTopicIds": [
+      "hash-table",
+      "simulation"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/calculate-score-after-performing-instructions/"
+  },
+  {
+    "id": "LEETCODE:3873",
+    "platform": "LeetCode",
+    "externalId": "3685",
+    "title": "含上限元素的子序列和",
+    "leafTopicIds": [
+      "two-pointers",
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习双指针、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/subsequence-sum-after-capping-elements/"
+  },
+  {
+    "id": "LEETCODE:3870",
+    "platform": "LeetCode",
+    "externalId": "3568",
+    "title": "清理教室的最少移动",
+    "leafTopicIds": [
+      "bitwise",
+      "bfs",
+      "hash-table"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "search",
+      "bfs",
+      "data-structures",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算、广度优先搜索（BFS）、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-moves-to-clean-the-classroom/"
+  },
+  {
+    "id": "LEETCODE:4007",
+    "platform": "LeetCode",
+    "externalId": "3691",
+    "title": "最大子数组总值 II",
+    "leafTopicIds": [
+      "greedy",
+      "segment-tree",
+      "heap"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "segment-tree",
+      "heap"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、线段树、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-total-subarray-value-ii/"
+  },
+  {
+    "id": "LEETCODE:3741",
+    "platform": "LeetCode",
+    "externalId": "3440",
+    "title": "重新安排会议得到最多空余时间 II",
+    "leafTopicIds": [
+      "greedy",
+      "enumeration"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/reschedule-meetings-for-maximum-free-time-ii/"
+  },
+  {
+    "id": "LEETCODE:100173",
+    "platform": "LeetCode",
+    "externalId": "面试题 03.05",
+    "title": "栈排序",
+    "leafTopicIds": [
+      "stack"
+    ],
+    "topicIds": [
+      "data-structures",
+      "stack"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习栈相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/sort-of-stacks-lcci/"
+  },
+  {
+    "id": "LEETCODE:3768",
+    "platform": "LeetCode",
+    "externalId": "3461",
+    "title": "判断操作后字符串中的数字是否相等 I",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/check-if-digits-are-equal-in-string-after-operations-i/"
+  },
+  {
+    "id": "LEETCODE:3959",
+    "platform": "LeetCode",
+    "externalId": "3645",
+    "title": "最优激活顺序得到的最大总和",
+    "leafTopicIds": [
+      "greedy",
+      "two-pointers",
+      "sorting",
+      "heap"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "two-pointers",
+      "sorting",
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、双指针、排序、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-total-from-optimal-activation-order/"
+  },
+  {
+    "id": "LEETCODE:3933",
+    "platform": "LeetCode",
+    "externalId": "3629",
+    "title": "通过质数传送到达终点的最少跳跃次数",
+    "leafTopicIds": [
+      "bfs",
+      "hash-table"
+    ],
+    "topicIds": [
+      "search",
+      "bfs",
+      "data-structures",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-jumps-to-reach-end-via-prime-teleportation/"
+  },
+  {
+    "id": "LEETCODE:3744",
+    "platform": "LeetCode",
+    "externalId": "3495",
+    "title": "使数组元素都变为零的最少操作次数",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-operations-to-make-array-elements-zero/"
+  },
+  {
+    "id": "LEETCODE:4045",
+    "platform": "LeetCode",
+    "externalId": "3719",
+    "title": "最长平衡子数组 I",
+    "leafTopicIds": [
+      "segment-tree",
+      "hash-table"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习线段树、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/longest-balanced-subarray-i/"
+  },
+  {
+    "id": "LEETCODE:3751",
+    "platform": "LeetCode",
+    "externalId": "3434",
+    "title": "子数组操作后的最大频率",
+    "leafTopicIds": [
+      "greedy",
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-frequency-after-subarray-operation/"
+  },
+  {
+    "id": "LEETCODE:3794",
+    "platform": "LeetCode",
+    "externalId": "3494",
+    "title": "酿造药水需要的最少总时间",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-the-minimum-amount-of-time-to-brew-potions/"
+  },
+  {
+    "id": "LEETCODE:3965",
+    "platform": "LeetCode",
+    "externalId": "3633",
+    "title": "最早完成陆地和水上游乐设施的时间 I",
+    "leafTopicIds": [
+      "greedy",
+      "two-pointers",
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "two-pointers",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "基础",
+    "focus": "练习贪心与思维、双指针、二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/earliest-finish-time-for-land-and-water-rides-i/"
+  },
+  {
+    "id": "LEETCODE:100171",
+    "platform": "LeetCode",
+    "externalId": "面试题 04.01",
+    "title": "节点间通路",
+    "leafTopicIds": [
+      "bfs"
+    ],
+    "topicIds": [
+      "search",
+      "bfs"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习广度优先搜索（BFS）相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/route-between-nodes-lcci/"
+  },
+  {
+    "id": "LEETCODE:3820",
+    "platform": "LeetCode",
+    "externalId": "3514",
+    "title": "不同 XOR 三元组的数目 II",
+    "leafTopicIds": [
+      "bitwise",
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/number-of-unique-xor-triplets-ii/"
+  },
+  {
+    "id": "LEETCODE:4047",
+    "platform": "LeetCode",
+    "externalId": "3721",
+    "title": "最长平衡子数组 II",
+    "leafTopicIds": [
+      "segment-tree",
+      "hash-table"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree",
+      "hash-table"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/longest-balanced-subarray-ii/"
+  },
+  {
+    "id": "LEETCODE:3894",
+    "platform": "LeetCode",
+    "externalId": "3572",
+    "title": "选择不同 X 值三元组使 Y 值之和最大",
+    "leafTopicIds": [
+      "greedy",
+      "hash-table",
+      "sorting",
+      "heap"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "hash-table",
+      "basics",
+      "sorting",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、哈希表、排序、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-ysum-by-picking-a-triplet-of-distinct-xvalues/"
+  },
+  {
+    "id": "LEETCODE:3811",
+    "platform": "LeetCode",
+    "externalId": "3498",
+    "title": "字符串的反转度",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/reverse-degree-of-a-string/"
+  },
+  {
+    "id": "LEETCODE:3967",
+    "platform": "LeetCode",
+    "externalId": "3635",
+    "title": "最早完成陆地和水上游乐设施的时间 II",
+    "leafTopicIds": [
+      "greedy",
+      "two-pointers",
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "two-pointers",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、双指针、二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/earliest-finish-time-for-land-and-water-rides-ii/"
+  },
+  {
+    "id": "LEETCODE:100201",
+    "platform": "LeetCode",
+    "externalId": "面试题 08.10",
+    "title": "颜色填充",
+    "leafTopicIds": [
+      "bfs"
+    ],
+    "topicIds": [
+      "search",
+      "bfs"
+    ],
+    "difficulty": "基础",
+    "focus": "练习广度优先搜索（BFS）相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/color-fill-lcci/"
+  },
+  {
+    "id": "LEETCODE:3824",
+    "platform": "LeetCode",
+    "externalId": "3513",
+    "title": "不同 XOR 三元组的数目 I",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/number-of-unique-xor-triplets-i/"
+  },
+  {
+    "id": "LEETCODE:100094",
+    "platform": "LeetCode",
+    "externalId": "LCP 05",
+    "title": "发 LeetCoin",
+    "leafTopicIds": [
+      "segment-tree"
+    ],
+    "topicIds": [
+      "data-structures",
+      "segment-tree"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习线段树相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/coin-bonus/"
+  },
+  {
+    "id": "LEETCODE:3761",
+    "platform": "LeetCode",
+    "externalId": "3445",
+    "title": "奇偶频次间的最大差值 II",
+    "leafTopicIds": [
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-difference-between-even-and-odd-frequency-ii/"
+  },
+  {
+    "id": "LEETCODE:3896",
+    "platform": "LeetCode",
+    "externalId": "3594",
+    "title": "所有人渡河所需的最短时间",
+    "leafTopicIds": [
+      "bitwise",
+      "heap"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-time-to-transport-all-individuals/"
+  },
+  {
+    "id": "LEETCODE:3893",
+    "platform": "LeetCode",
+    "externalId": "3582",
+    "title": "为视频标题生成标签",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/generate-tag-for-video-caption/"
+  },
+  {
+    "id": "LEETCODE:3973",
+    "platform": "LeetCode",
+    "externalId": "3643",
+    "title": "垂直翻转子矩阵",
+    "leafTopicIds": [
+      "two-pointers"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "基础",
+    "focus": "练习双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/flip-square-submatrix-vertically/"
+  },
+  {
+    "id": "LEETCODE:3783",
+    "platform": "LeetCode",
+    "externalId": "3470",
+    "title": "全排列 IV",
+    "leafTopicIds": [
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/permutations-iv/"
+  },
+  {
+    "id": "LEETCODE:3916",
+    "platform": "LeetCode",
+    "externalId": "3604",
+    "title": "有向图中到达终点的最少时间",
+    "leafTopicIds": [
+      "heap"
+    ],
+    "topicIds": [
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-time-to-reach-destination-in-directed-graph/"
+  },
+  {
+    "id": "LEETCODE:3931",
+    "platform": "LeetCode",
+    "externalId": "3612",
+    "title": "用特殊操作处理字符串 I",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/process-string-with-special-operations-i/"
+  },
+  {
+    "id": "LEETCODE:100161",
+    "platform": "LeetCode",
+    "externalId": "面试题 01.06",
+    "title": "字符串压缩",
+    "leafTopicIds": [
+      "two-pointers"
+    ],
+    "topicIds": [
+      "basics",
+      "two-pointers"
+    ],
+    "difficulty": "基础",
+    "focus": "练习双指针相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/compress-string-lcci/"
+  },
+  {
+    "id": "LEETCODE:3826",
+    "platform": "LeetCode",
+    "externalId": "3530",
+    "title": "有向无环图中合法拓扑排序的最大利润",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-profit-from-valid-topological-order-in-dag/"
+  },
+  {
+    "id": "LEETCODE:3805",
+    "platform": "LeetCode",
+    "externalId": "3499",
+    "title": "操作后最大活跃区段数 I",
+    "leafTopicIds": [
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-active-section-with-trade-i/"
+  },
+  {
+    "id": "LEETCODE:3919",
+    "platform": "LeetCode",
+    "externalId": "3620",
+    "title": "恢复网络路径",
+    "leafTopicIds": [
+      "binary-search",
+      "heap"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search",
+      "data-structures",
+      "heap"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习二分、堆相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/network-recovery-pathways/"
+  },
+  {
+    "id": "LEETCODE:3939",
+    "platform": "LeetCode",
+    "externalId": "3614",
+    "title": "用特殊操作处理字符串 II",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/process-string-with-special-operations-ii/"
+  },
+  {
+    "id": "LEETCODE:3841",
+    "platform": "LeetCode",
+    "externalId": "3533",
+    "title": "判断连接可整除性",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/concatenated-divisibility/"
+  },
+  {
+    "id": "LEETCODE:3849",
+    "platform": "LeetCode",
+    "externalId": "3546",
+    "title": "等和矩阵分割 I",
+    "leafTopicIds": [
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/equal-sum-grid-partition-i/"
+  },
+  {
+    "id": "LEETCODE:3953",
+    "platform": "LeetCode",
+    "externalId": "3679",
+    "title": "使库存平衡的最少丢弃次数",
+    "leafTopicIds": [
+      "hash-table",
+      "simulation"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-discards-to-balance-inventory/"
+  },
+  {
+    "id": "LEETCODE:3842",
+    "platform": "LeetCode",
+    "externalId": "3559",
+    "title": "给边赋权值的方案数 II",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/number-of-ways-to-assign-edge-weights-ii/"
+  },
+  {
+    "id": "LEETCODE:3619",
+    "platform": "LeetCode",
+    "externalId": "3350",
+    "title": "检测相邻递增子数组 II",
+    "leafTopicIds": [
+      "binary-search"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/adjacent-increasing-subarrays-detection-ii/"
+  },
+  {
+    "id": "LEETCODE:1113",
+    "platform": "LeetCode",
+    "externalId": "1040",
+    "title": "移动石子直到连续 II",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/moving-stones-until-consecutive-ii/"
+  },
+  {
+    "id": "LEETCODE:3850",
+    "platform": "LeetCode",
+    "externalId": "3548",
+    "title": "等和矩阵分割 II",
+    "leafTopicIds": [
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/equal-sum-grid-partition-ii/"
+  },
+  {
+    "id": "LEETCODE:3974",
+    "platform": "LeetCode",
+    "externalId": "3653",
+    "title": "区间乘法查询后的异或 I",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/xor-after-range-multiplication-queries-i/"
+  },
+  {
+    "id": "LEETCODE:3851",
+    "platform": "LeetCode",
+    "externalId": "3539",
+    "title": "魔法序列的数组乘积之和",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-sum-of-array-product-of-magical-sequences/"
+  },
+  {
+    "id": "LEETCODE:3622",
+    "platform": "LeetCode",
+    "externalId": "3346",
+    "title": "执行操作后元素的最高频率 I",
+    "leafTopicIds": [
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-frequency-of-an-element-after-performing-operations-i/"
+  },
+  {
+    "id": "LEETCODE:3868",
+    "platform": "LeetCode",
+    "externalId": "3588",
+    "title": "找到最大三角形面积",
+    "leafTopicIds": [
+      "greedy",
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-maximum-area-of-a-triangle/"
+  },
+  {
+    "id": "LEETCODE:4009",
+    "platform": "LeetCode",
+    "externalId": "3688",
+    "title": "偶数的按位或运算",
+    "leafTopicIds": [
+      "bitwise",
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习位运算、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/bitwise-or-of-even-numbers-in-an-array/"
+  },
+  {
+    "id": "LEETCODE:3640",
+    "platform": "LeetCode",
+    "externalId": "3347",
+    "title": "执行操作后元素的最高频率 II",
+    "leafTopicIds": [
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-frequency-of-an-element-after-performing-operations-ii/"
+  },
+  {
+    "id": "LEETCODE:3877",
+    "platform": "LeetCode",
+    "externalId": "3664",
+    "title": "两个字母卡牌游戏",
+    "leafTopicIds": [
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/two-letter-card-game/"
+  },
+  {
+    "id": "LEETCODE:4058",
+    "platform": "LeetCode",
+    "externalId": "3701",
+    "title": "计算交替和",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/compute-alternating-sum/"
+  },
+  {
+    "id": "LEETCODE:3853",
+    "platform": "LeetCode",
+    "externalId": "3553",
+    "title": "包含要求路径的最小带权子图 II",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-weighted-subgraph-with-the-required-paths-ii/"
+  },
+  {
+    "id": "LEETCODE:3658",
+    "platform": "LeetCode",
+    "externalId": "3357",
+    "title": "最小化相邻元素的最大差值",
+    "leafTopicIds": [
+      "greedy",
+      "binary-search"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimize-the-maximum-adjacent-element-difference/"
+  },
+  {
+    "id": "LEETCODE:1137",
+    "platform": "LeetCode",
+    "externalId": "1051",
+    "title": "高度检查器",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "基础",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/height-checker/"
+  },
+  {
+    "id": "LEETCODE:3882",
+    "platform": "LeetCode",
+    "externalId": "3630",
+    "title": "划分数组得到最大异或运算和与运算之和",
+    "leafTopicIds": [
+      "greedy",
+      "bitwise",
+      "enumeration"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "bitwise",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、位运算、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/partition-array-for-maximum-xor-and-and/"
+  },
+  {
+    "id": "LEETCODE:100092",
+    "platform": "LeetCode",
+    "externalId": "LCP 02",
+    "title": "分式化简",
+    "leafTopicIds": [
+      "simulation"
+    ],
+    "topicIds": [
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "基础",
+    "focus": "练习模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/deep-dark-fraction/"
+  },
+  {
+    "id": "LEETCODE:3706",
+    "platform": "LeetCode",
+    "externalId": "3399",
+    "title": "字符相同的最短子字符串 II",
+    "leafTopicIds": [
+      "binary-search"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/smallest-substring-with-identical-characters-ii/"
+  },
+  {
+    "id": "LEETCODE:1210",
+    "platform": "LeetCode",
+    "externalId": "1619",
+    "title": "删除某些元素后的数组均值",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "基础",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/mean-of-array-after-removing-some-elements/"
+  },
+  {
+    "id": "LEETCODE:3888",
+    "platform": "LeetCode",
+    "externalId": "3574",
+    "title": "最大子数组 GCD 分数",
+    "leafTopicIds": [
+      "enumeration"
+    ],
+    "topicIds": [
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-subarray-gcd-score/"
+  },
+  {
+    "id": "LEETCODE:100096",
+    "platform": "LeetCode",
+    "externalId": "LCP 03",
+    "title": "机器人大冒险",
+    "leafTopicIds": [
+      "hash-table",
+      "simulation"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "simulation"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、模拟相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/programmable-robot/"
+  },
+  {
+    "id": "LEETCODE:3875",
+    "platform": "LeetCode",
+    "externalId": "3575",
+    "title": "最大好子树分数",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-good-subtree-score/"
+  },
+  {
+    "id": "LEETCODE:3715",
+    "platform": "LeetCode",
+    "externalId": "3413",
+    "title": "收集连续 K 个袋子可以获得的最多硬币数量",
+    "leafTopicIds": [
+      "greedy",
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-coins-from-k-consecutive-bags/"
+  },
+  {
+    "id": "LEETCODE:4020",
+    "platform": "LeetCode",
+    "externalId": "3720",
+    "title": "大于目标字符串的最小字典序排列",
+    "leafTopicIds": [
+      "greedy",
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/lexicographically-smallest-permutation-greater-than-target/"
+  },
+  {
+    "id": "LEETCODE:3900",
+    "platform": "LeetCode",
+    "externalId": "3585",
+    "title": "树中找到带权中位节点",
+    "leafTopicIds": [
+      "bitwise",
+      "binary-search"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/find-weighted-median-node-in-tree/"
+  },
+  {
+    "id": "LEETCODE:1217",
+    "platform": "LeetCode",
+    "externalId": "1122",
+    "title": "数组的相对排序",
+    "leafTopicIds": [
+      "hash-table",
+      "sorting"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "基础",
+    "focus": "练习哈希表、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/relative-sort-array/"
+  },
+  {
+    "id": "LEETCODE:4055",
+    "platform": "LeetCode",
+    "externalId": "3713",
+    "title": "最长的平衡子串 I",
+    "leafTopicIds": [
+      "hash-table",
+      "enumeration"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "enumeration"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、枚举相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/longest-balanced-substring-i/"
+  },
+  {
+    "id": "LEETCODE:3913",
+    "platform": "LeetCode",
+    "externalId": "3599",
+    "title": "划分数组得到最小 XOR",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/partition-array-to-minimize-xor/"
+  },
+  {
+    "id": "LEETCODE:3750",
+    "platform": "LeetCode",
+    "externalId": "3488",
+    "title": "距离最小相等元素查询",
+    "leafTopicIds": [
+      "hash-table",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/closest-equal-element-queries/"
+  },
+  {
+    "id": "LEETCODE:1845",
+    "platform": "LeetCode",
+    "externalId": "1727",
+    "title": "重新排列后的最大子矩阵",
+    "leafTopicIds": [
+      "greedy",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/largest-submatrix-with-rearrangements/"
+  },
+  {
+    "id": "LEETCODE:3915",
+    "platform": "LeetCode",
+    "externalId": "3670",
+    "title": "没有公共位的整数最大乘积",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-product-of-two-integers-with-no-common-bits/"
+  },
+  {
+    "id": "LEETCODE:3762",
+    "platform": "LeetCode",
+    "externalId": "3449",
+    "title": "最大化游戏分数的最小值",
+    "leafTopicIds": [
+      "greedy",
+      "binary-search"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-the-minimum-game-score/"
+  },
+  {
+    "id": "LEETCODE:1222",
+    "platform": "LeetCode",
+    "externalId": "1288",
+    "title": "删除被覆盖区间",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/remove-covered-intervals/"
+  },
+  {
+    "id": "LEETCODE:3930",
+    "platform": "LeetCode",
+    "externalId": "3615",
+    "title": "图中的最长回文路径",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/longest-palindromic-path-in-graph/"
+  },
+  {
+    "id": "LEETCODE:3763",
+    "platform": "LeetCode",
+    "externalId": "3453",
+    "title": "分割正方形 I",
+    "leafTopicIds": [
+      "binary-search"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/separate-squares-i/"
+  },
+  {
+    "id": "LEETCODE:1858",
+    "platform": "LeetCode",
+    "externalId": "1736",
+    "title": "替换隐藏数字得到的最晚时间",
+    "leafTopicIds": [
+      "greedy"
+    ],
+    "topicIds": [
+      "greedy"
+    ],
+    "difficulty": "基础",
+    "focus": "练习贪心与思维相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/latest-time-by-replacing-hidden-digits/"
+  },
+  {
+    "id": "LEETCODE:1253",
+    "platform": "LeetCode",
+    "externalId": "1329",
+    "title": "将矩阵按对角线排序",
+    "leafTopicIds": [
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/sort-the-matrix-diagonally/"
+  },
+  {
+    "id": "LEETCODE:3937",
+    "platform": "LeetCode",
+    "externalId": "3621",
+    "title": "位计数深度为 K 的整数数目 I",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/number-of-integers-with-popcount-depth-equal-to-k-i/"
+  },
+  {
+    "id": "LEETCODE:3781",
+    "platform": "LeetCode",
+    "externalId": "3464",
+    "title": "正方形上的点之间的最大距离",
+    "leafTopicIds": [
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximize-the-distance-between-points-on-a-square/"
+  },
+  {
+    "id": "LEETCODE:1901",
+    "platform": "LeetCode",
+    "externalId": "1775",
+    "title": "通过最少操作次数使数组的和相等",
+    "leafTopicIds": [
+      "greedy",
+      "hash-table"
+    ],
+    "topicIds": [
+      "greedy",
+      "data-structures",
+      "hash-table"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、哈希表相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/equal-sum-arrays-with-minimum-number-of-operations/"
+  },
+  {
+    "id": "LEETCODE:3950",
+    "platform": "LeetCode",
+    "externalId": "3644",
+    "title": "排序排列",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-k-to-sort-a-permutation/"
+  },
+  {
+    "id": "LEETCODE:3944",
+    "platform": "LeetCode",
+    "externalId": "3639",
+    "title": "变为活跃状态的最小时间",
+    "leafTopicIds": [
+      "binary-search"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-time-to-activate-string/"
+  },
+  {
+    "id": "LEETCODE:1911",
+    "platform": "LeetCode",
+    "externalId": "1785",
+    "title": "构成特定和需要添加的最少元素",
+    "leafTopicIds": [
+      "greedy"
+    ],
+    "topicIds": [
+      "greedy"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-elements-to-add-to-form-a-given-sum/"
+  },
+  {
+    "id": "LEETCODE:1272",
+    "platform": "LeetCode",
+    "externalId": "1169",
+    "title": "查询无效交易",
+    "leafTopicIds": [
+      "hash-table",
+      "sorting"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习哈希表、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/invalid-transactions/"
+  },
+  {
+    "id": "LEETCODE:3951",
+    "platform": "LeetCode",
+    "externalId": "3646",
+    "title": "下一个特殊回文数",
+    "leafTopicIds": [
+      "bitwise"
+    ],
+    "topicIds": [
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/next-special-palindrome-number/"
+  },
+  {
+    "id": "LEETCODE:3955",
+    "platform": "LeetCode",
+    "externalId": "3636",
+    "title": "查询超过阈值频率最高元素",
+    "leafTopicIds": [
+      "hash-table",
+      "binary-search"
+    ],
+    "topicIds": [
+      "data-structures",
+      "hash-table",
+      "basics",
+      "binary-search"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习哈希表、二分相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/threshold-majority-queries/"
+  },
+  {
+    "id": "LEETCODE:1930",
+    "platform": "LeetCode",
+    "externalId": "1798",
+    "title": "你能构造出连续值的最大数目",
+    "leafTopicIds": [
+      "greedy",
+      "sorting"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习贪心与思维、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-number-of-consecutive-values-you-can-make/"
+  },
+  {
+    "id": "LEETCODE:3990",
+    "platform": "LeetCode",
+    "externalId": "3681",
+    "title": "子序列最大 XOR 值",
+    "leafTopicIds": [
+      "greedy",
+      "bitwise"
+    ],
+    "topicIds": [
+      "greedy",
+      "basics",
+      "bitwise"
+    ],
+    "difficulty": "挑战",
+    "focus": "练习贪心与思维、位运算相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/maximum-xor-of-subsequences/"
+  },
+  {
+    "id": "LEETCODE:3958",
+    "platform": "LeetCode",
+    "externalId": "3634",
+    "title": "使数组平衡的最少移除数目",
+    "leafTopicIds": [
+      "binary-search",
+      "sorting"
+    ],
+    "topicIds": [
+      "basics",
+      "binary-search",
+      "sorting"
+    ],
+    "difficulty": "进阶",
+    "focus": "练习二分、排序相关的建模、边界和实现。",
+    "url": "https://leetcode.cn/problems/minimum-removals-to-balance-array/"
   }
 ]
