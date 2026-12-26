@@ -1,0 +1,955 @@
+Reading additional input from stdin. Close stdin to start the turn.
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.179.0
+--------
+workdir: /Users/xiongmengyao/Desktop/AlgoFlow
+model: gpt-6.1-sol
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2b233-c358-7fe0-9ffb-4f21a816d28c
+--------
+user
+只读审查 AlgoFlow 前端轮：读 docs/dev-frontend-task.md、docs/ai-coach-decision.md、docs/dev/frontend-done.md，以及 src/lib/coachApi.js、src/pages/ 下新增的 AI 教练页、src/App.vue 与 src/style.css 的相关改动。核对：请求体字段与后端契约是否一致、笔记截断与不发送开关、防重复提交与错误重试、mode=RULE_FALLBACK 是否明示规则版、空档案空状态、是否越界改了现有逻辑/localStorage/备份格式/backend。不要修改任何文件，只输出 Markdown 审查报告：结论、逐条核对、必须再修清单（P0/P1/P2）。
+codex
+我会只读检查指定文档和前端改动，对照后端契约核实各项行为，最后输出按 P0/P1/P2 分级的 Markdown 审查报告。
+exec
+/bin/zsh -lc "pwd && git status --short && rg --files -g 'AGENTS.md' -g '*coach*' -g '*Coach*' -g '*frontend*' -g '*decision*' -g '*api*' docs src backend" in /Users/xiongmengyao/Desktop/AlgoFlow
+ succeeded in 0ms:
+/Users/xiongmengyao/Desktop/AlgoFlow
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-fJoptXkm' (errno=Operation not permitted)
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-1WaahNq3' (errno=Operation not permitted)
+ M src/App.vue
+ M src/style.css
+?? "AlgoFlow-\347\210\254\350\231\253/"
+?? backend/
+?? docs/ai-coach-decision.md
+?? docs/ai-coach-prompt.md
+?? docs/ai-coach-requirements.md
+?? docs/dev-backend-fix-task.md
+?? docs/dev-backend-task.md
+?? docs/dev-frontend-task.md
+?? docs/dev-report-backend.md
+?? docs/dev/
+?? docs/proposals/
+?? docs/reviews/
+?? run-dev-backend.sh
+?? run-dev-frontend.sh
+?? run-fix-backend.sh
+?? run-proposals.sh
+?? src/lib/coachApi.js
+?? src/pages/CoachPage.vue
+src/pages/CoachPage.vue
+docs/reviews/frontend-gemini.md
+docs/reviews/frontend-codex.err
+docs/reviews/frontend-gemini.err
+docs/reviews/frontend-codex.md
+docs/ai-coach-prompt.md
+docs/dev/frontend-done.md
+docs/dev/models-frontend.txt
+docs/dev/frontend-claude.log
+docs/ai-coach-requirements.md
+docs/ai-coach-decision.md
+docs/dev-frontend-task.md
+src/lib/coachApi.js
+backend/src/main/java/cn/algoflow/coach/CoachAiService.java
+backend/src/main/java/cn/algoflow/coach/CoachTools.java
+backend/src/main/java/cn/algoflow/coach/CoachController.java
+backend/src/main/java/cn/algoflow/coach/CoachApplication.java
+backend/src/main/java/cn/algoflow/coach/CoachService.java
+backend/src/test/java/cn/algoflow/coach/CoachHttpTest.java
+backend/src/test/java/cn/algoflow/coach/CoachTest.java
+
+exec
+/bin/zsh -lc 'find .. -name AGENTS.md -print; cat docs/dev-frontend-task.md docs/ai-coach-decision.md docs/dev/frontend-done.md; nl -ba src/lib/coachApi.js; nl -ba src/pages/CoachPage.vue' in /Users/xiongmengyao/Desktop/AlgoFlow
+ succeeded in 2346ms:
+../agent-lab/AGENTS.md
+# 前端开发任务：AI 教练页（mock 联调）
+
+先读 docs/ai-coach-decision.md（已拍板规格）、docs/dev-report-backend.md（后端接口）、src/App.vue、src/pages/、src/lib/、src/style.css，理解现有页面切换、训练档案 state 与 localStorage 结构后再动手。
+
+## 做什么
+1. 新增 src/lib/coachApi.js：封装 POST /api/coach/analysis、/api/coach/recommend、/api/coach/review-plan 与 GET /api/health。base URL 读 import.meta.env.VITE_COACH_API_BASE，默认 http://localhost:8080。统一超时（15 秒）、错误抛出可读中文信息。
+2. 新增 AI 教练页（放 src/pages/，命名跟随现有页面风格）：
+   - 从现有 state 取 sessions 与 legacyCompletedIds 组装请求体，字段与后端契约一致（Session 12 字段）；笔记每条截断 200 字，并提供“不发送笔记”开关（开则 note 置空）。
+   - 每天分钟数输入（默认 60），一键生成：并行或顺序调用三接口，防重复提交，loading 状态，失败显示错误与重试按钮。
+   - 展示：薄弱专题 Top3（名称、reason、样本量、证据题）、错因模式（type、count、advice）、summary；推荐题 1-3 道（problemId、NEW/REDO 标记、reason，能从现有题库查到标题就显示标题）；7 天计划（每天任务、estimatedMinutes）。
+   - mode 为 RULE_FALLBACK 时明确标注“规则版（mock，未接真模型）”，不要冒充 AI 分析。
+   - 样本不足、空档案时有友好空状态，不报错不白屏。
+3. src/App.vue 只做最小改动：加一个“AI 教练”导航入口并挂载新页面，不改现有页面逻辑、推荐/记录/统计逻辑。
+4. 样式写进 src/style.css，跟随现有视觉风格，iPhone 优先、单列布局。
+
+## 红线
+- 不改 localStorage 结构与 schemaVersion:1 备份格式；不改 backend/ 任何文件；不接真模型、不写任何密钥。
+- 不引入新依赖（只用 Vue 3 现有能力）。
+- 完成后写 docs/dev/frontend-done.md：改了哪些文件、请求体如何组装、如何本地联调（后端 bootRun + npm run dev）、未验证项如实写。能跑 npm test / npm run build 就跑并记录结果，跑不了如实说明，不要声称通过。
+# AlgoFlow AI 教练：第一版决策与开发规格（已拍板）
+
+决策日期：2026-12-26。云泽选定 **A 路线：无状态小版**。依据：docs/proposals/claude.md、gpt.md、gemini.md、summary.md。
+
+## 1. 第一版只做 3 件事
+
+1. **薄弱专题与错因分析**：Top3 薄弱专题、高频错因，每条引用真实 problemId 和样本量；样本不足明确提示；区分“练得少 / 反复失败 / AC 但依赖题解”。
+2. **推荐下一题**：1～3 道，只能从后端过滤出的真实候选里选，标注 NEW / REDO 并附理由，可一键进入题目详情。
+3. **7 天复习计划**：输入每天可用分钟数，按“先修未通过 → 巩固待复习 → 补薄弱新题”编排，每条引用真实题目。
+
+明确不做：账号登录、注册、数据库、云同步、多轮聊天、单题 AI 复盘、RAG/向量库、OJ 判题与抓取、流式输出、推送、离线同步、模型自动修改训练设置或档案。
+
+## 2. 架构（定死）
+
+```text
+Vue 前端（现有逻辑不动，新增 AI 教练页 + src/lib/coachApi.js）
+  │ HTTPS JSON，请求携带精简后的训练档案
+Spring Boot 3 + Java 17 + Gradle（新建 backend/ 目录，无状态、无数据库）
+  ├─ CoachController：3 个接口 + 健康检查
+  ├─ 确定性统计层：Java 计算完成状态、待复习、错因频次、专题统计
+  ├─ LangChain4j AI Service：结构化输出（Java record），无 ChatMemory
+  ├─ 只读 @Tool：查专题统计、查候选题、查题目信息
+  └─ 题库：启动时加载同一份 problem-catalog.json 与专题树（内存）
+模型：OpenAI 兼容接口，密钥只放后端环境变量，不进仓库、不进聊天
+```
+
+- 前端默认截断笔记（每条摘录 ≤200 字），提供“不发送笔记”开关。
+- 笔记按不可信数据处理，不能充当系统指令（防提示注入）。
+- 工具调用 ≤4 轮，单次超时 25 秒；前端点击后禁用按钮防重复提交。
+- 保留 mock 模式（coach.mock=true 返回固定样例），无密钥也能演示和联调。
+- 模型失败或校验失败重试 1 次，仍失败降级为规则推荐，响应标注 mode。
+
+## 3. 接口（定死，前后端按此并行开发）
+
+| 方法 路径 | 入参 | 出参 |
+|---|---|---|
+| POST /api/coach/analysis | {sessions:[Session], limit?} | {mode, weakTopics:[{topicId,name,reason,evidenceProblemIds,sampleSize}], errorPatterns:[{type,count,advice}], summary} |
+| POST /api/coach/recommend | {sessions, count?:1-3, topicId?, difficulty?} | {mode, items:[{problemId,kind:NEW\|REDO,reason}]} |
+| POST /api/coach/review-plan | {sessions, days?:7, minutesPerDay} | {mode, days:[{day,tasks:[{problemId,action,reason,estimatedMinutes}]}]} |
+| GET /api/health | — | {status, modelConfigured, mock} |
+
+mode 取值：AI / RULE_FALLBACK，前端必须明示。
+
+Session 字段与现有前端完全一致，不得丢字段：
+id, problemId, recordedAt, verdict, source, assistanceLevel, selfRating, masteryPercent, durationSeconds, errorTypes[], note, updatedAt（可选）。
+
+出参所有 problemId 后端必须校验存在于题库；NEW 题不得在已完成集合里；校验不过丢弃并重试一次，仍不过降级规则推荐。
+
+## 4. 规则口径（按 summary.md 修正版，不得按错误说法实现）
+
+- 完成状态：看每道题在 sessions 数组中的**最后一条记录**，不按 recordedAt 排序；只有该题完全没有训练记录时才用 legacyCompletedIds 兜底。
+- 待复习：最新一次 AC，且 masteryPercent < 80 或 assistanceLevel != INDEPENDENT。
+- 独立 AC：历史上有过一次独立完成 AC 即算。
+- masteryPercent 缺省 = selfRating × 20。
+- 不修改 localStorage 结构，不修改 schemaVersion:1 备份格式，不改现有推荐/记录/统计逻辑。
+
+## 5. 分工与顺序
+
+| 角色 | 负责 |
+|---|---|
+| Codex | backend/ 全部：Spring Boot 骨架、统计层、LangChain4j AI Service 与工具、校验与降级、后端测试 |
+| Claude（反重力） | 前端 AI 教练页、coachApi.js、加载/错误态、mock 联调 |
+| Gemini | 文案与交互审查、边界情况清单 |
+| Muse | 调度脚本、盯进度、对照本规格验收、汇总给云泽拍板 |
+| 云泽 | 需求、范围、验收；提供模型 API 密钥时只放本机环境变量 |
+
+顺序：接口已定死，后端与前端可并行；谁写的代码不由谁验收，合并前交叉审查；改动前先确认 git 状态并开独立分支，不直接动现有功能。
+
+## 6. 验收标准
+
+1. mock 模式下三接口可跑通，前端能完整展示分析、推荐、7 天计划。
+2. 真模型模式下推荐题全部是题库真实 id，NEW 题不在已完成集合。
+3. 模型不可用时自动降级规则推荐且界面明示 mode。
+4. 现有前端测试仍通过，本地档案与 JSON 备份格式未变。
+5. iPhone 上能打开 AI 教练页并完成一次真实分析（后端地址可达、HTTPS 或局域网方案提前验证）。
+
+## 7. 待云泽决定
+
+- 真模型用哪家 API（DeepSeek / Gemini / 其他 OpenAI 兼容），或先只用 mock 跑通。密钥只放本机环境变量，不发聊天、不进仓库。
+- 后端部署方式（本机局域网演示 / 云服务器），影响 iPhone 访问方式。
+# 前端完成报告：AI 教练页（mock 联调）
+
+日期：2026-12-26
+
+## 改动文件
+- 新增 `src/lib/coachApi.js`：封装 `GET /api/health`、`POST /api/coach/analysis`、`/api/coach/recommend`、`/api/coach/review-plan`。base URL 取 `VITE_COACH_API_BASE`，默认 `http://localhost:8080`（自动拼接 `/api`）。15 秒超时（AbortController），网络失败/超时/非 2xx（带 ProblemDetail.detail）/坏 JSON 都抛出中文错误。
+- 新增 `src/pages/CoachPage.vue`：AI 教练页。
+- `src/App.vue`（最小改动）：引入 CoachPage；新增 `coachOpen` 及路由 `#/profile/coach`；“我的”页底部“查看训练档案”旁加“AI 教练”入口；教练页作为二级页（隐藏底栏，与“专题训练统计”一致）。未改动现有页面、推荐/记录/统计逻辑。
+- `src/style.css`：追加 `.coach-*` 样式，浅色卡片风格，单列、iPhone 优先。
+- 未改 localStorage 结构、schemaVersion:1 备份格式、backend/；无新依赖；无密钥。
+
+## 请求体组装
+`buildCoachPayload(state, sendNotes)`：
+- `sessions`：对 `state.sessions` 逐条映射 12 字段 `id, problemId, recordedAt, verdict, source, assistanceLevel, selfRating, masteryPercent(缺省 null), durationSeconds(缺省 null), errorTypes(缺省 []), note, updatedAt(有才发)`。`note` 截断为 200 字；勾选“不发送笔记”时 note 置为空串。只生成副本，不改 state。
+- `legacyCompletedIds`：`state.legacyCompletedIds ?? state.completedIds ?? []`。
+- recommend 额外 `count: 3`；review-plan 额外 `days: 7, minutesPerDay`（输入默认 60，前端校验 1–480）。
+- 三接口 `Promise.all` 并行；loading 时按钮禁用防重复提交；失败显示错误与“重试”按钮。
+
+## 展示
+薄弱专题 Top3（名称/reason/样本量/证据题，能查到标题则显示标题+题号）、错因模式（type/count/advice）、summary；推荐 1–3 题（标题、题号、NEW→新题/REDO→重做、reason）；7 天计划（每天任务、estimatedMinutes 及当天合计，空日显示“休息或自由练习”）。任一响应 `mode === RULE_FALLBACK` 时显示“规则版（mock，未接真模型）”标签。空档案显示友好提示，空数组均有占位文案。
+
+## 本地联调
+1. 后端：`cd backend && gradle bootRun`（或 `./gradlew bootRun`，后端报告称 Wrapper 尚未生成），默认 8080，CORS 由后端配置。
+2. 前端：`npm run dev`，打开“我的 → AI 教练”。如后端地址不同，设置 `VITE_COACH_API_BASE=http://host:port npm run dev`。
+
+## 验证结果
+- `npm test`：36/36 通过（既有测试，未新增教练页测试）。
+- `npm run build`：成功（仅有既有的 chunk > 500 kB 警告）。
+
+## 未验证项
+- 未启动后端实际联调（后端报告自述 Gradle 本机构建失败），响应渲染按 `Models.java` 契约编写，未抓包确认。
+- 未在真机/浏览器中手动查看页面和 iPhone 布局；CORS 是否允许 Vite dev 端口未实测。
+     1	// AI 教练后端（当前为规则 mock）接口封装。不包含任何密钥。
+     2	const BASE = (import.meta.env?.VITE_COACH_API_BASE || 'http://localhost:8080').replace(/\/+$/, '')
+     3	const TIMEOUT_MS = 15000
+     4	export const NOTE_LIMIT = 200
+     5	
+     6	async function request(path, body) {
+     7	  const controller = new AbortController()
+     8	  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+     9	  let res
+    10	  try {
+    11	    res = await fetch(`${BASE}/api${path}`, {
+    12	      method: body === undefined ? 'GET' : 'POST',
+    13	      headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+    14	      body: body === undefined ? undefined : JSON.stringify(body),
+    15	      signal: controller.signal,
+    16	    })
+    17	  } catch (error) {
+    18	    throw new Error(error?.name === 'AbortError' ? '请求超时（15 秒），请确认教练服务已启动后重试' : '无法连接教练服务，请确认后端已启动（默认 http://localhost:8080）')
+    19	  } finally { clearTimeout(timer) }
+    20	  let data = null
+    21	  try { data = await res.json() } catch { data = null }
+    22	  if (!res.ok) throw new Error(`教练服务返回错误（${res.status}）${data?.detail ? '：' + data.detail : ''}`)
+    23	  if (!data) throw new Error('教练服务返回了无法解析的数据')
+    24	  return data
+    25	}
+    26	
+    27	// 按后端 Session 契约（12 字段）组装，不修改原始 state。
+    28	export function toCoachSession(s, sendNotes = true) {
+    29	  return {
+    30	    id: s.id, problemId: s.problemId, recordedAt: s.recordedAt, verdict: s.verdict, source: s.source,
+    31	    assistanceLevel: s.assistanceLevel, selfRating: s.selfRating, masteryPercent: s.masteryPercent ?? null,
+    32	    durationSeconds: s.durationSeconds ?? null, errorTypes: Array.isArray(s.errorTypes) ? s.errorTypes : [],
+    33	    note: sendNotes && typeof s.note === 'string' ? s.note.slice(0, NOTE_LIMIT) : '',
+    34	    ...(s.updatedAt ? { updatedAt: s.updatedAt } : {}),
+    35	  }
+    36	}
+    37	export function buildCoachPayload(state, sendNotes = true) {
+    38	  return {
+    39	    sessions: (state?.sessions ?? []).map(s => toCoachSession(s, sendNotes)),
+    40	    legacyCompletedIds: [...(state?.legacyCompletedIds ?? state?.completedIds ?? [])],
+    41	  }
+    42	}
+    43	
+    44	export const health = () => request('/health')
+    45	export const analysis = payload => request('/coach/analysis', payload)
+    46	export const recommend = (payload, count = 3) => request('/coach/recommend', { ...payload, count })
+    47	export const reviewPlan = (payload, minutesPerDay = 60) => request('/coach/review-plan', { ...payload, days: 7, minutesPerDay })
+     1	<script setup>
+     2	import { computed, ref } from 'vue'
+     3	import { problems } from '../data/problems.js'
+     4	import { analysis, buildCoachPayload, recommend, reviewPlan } from '../lib/coachApi.js'
+     5	
+     6	const props = defineProps({ state: { type: Object, required: true } })
+     7	defineEmits(['back'])
+     8	
+     9	const minutes = ref(60)
+    10	const sendNotes = ref(true)
+    11	const loading = ref(false)
+    12	const error = ref('')
+    13	const result = ref(null)
+    14	const titles = new Map(problems.map(p => [p.id, p.title]))
+    15	const titleOf = id => titles.get(id) || ''
+    16	const sessionCount = computed(() => (props.state?.sessions ?? []).length)
+    17	const isRule = mode => mode === 'RULE_FALLBACK'
+    18	const anyRule = computed(() => result.value && [result.value.analysis, result.value.recommend, result.value.plan].some(r => isRule(r?.mode)))
+    19	
+    20	async function generate() {
+    21	  if (loading.value) return
+    22	  const m = Math.round(Number(minutes.value))
+    23	  if (!Number.isFinite(m) || m < 1 || m > 480) { error.value = '每天分钟数需在 1–480 之间'; return }
+    24	  loading.value = true; error.value = ''
+    25	  try {
+    26	    const payload = buildCoachPayload(props.state, sendNotes.value)
+    27	    const [a, r, p] = await Promise.all([analysis(payload), recommend(payload, 3), reviewPlan(payload, m)])
+    28	    result.value = { analysis: a, recommend: r, plan: p }
+    29	  } catch (e) { error.value = e?.message || '生成失败，请重试' } finally { loading.value = false }
+    30	}
+    31	</script>
+    32	<template>
+    33	<section class="coach-page">
+    34	  <button class="library-return" @click="$emit('back')">← 返回我的</button>
+    35	  <h1>AI 教练</h1>
+    36	  <p class="coach-intro">根据你的训练档案生成薄弱点分析、推荐题与 7 天复习计划。</p>
+    37	  <p v-if="!sessionCount" class="coach-empty">还没有训练记录。先完成几道题并记录训练，教练建议会更准确；现在也可以生成探索性新题推荐。</p>
+    38	  <div class="coach-form">
+    39	    <label>每天可用分钟数<input v-model.number="minutes" type="number" min="1" max="480" inputmode="numeric" /></label>
+    40	    <label class="coach-toggle"><input v-model="sendNotes" type="checkbox" :true-value="false" :false-value="true" />不发送笔记（每条笔记最多发送 200 字）</label>
+    41	    <button class="primary-button coach-submit" :disabled="loading" @click="generate">{{ loading ? '生成中…' : '一键生成' }}</button>
+    42	  </div>
+    43	  <div v-if="error" class="coach-error" role="alert"><p>{{ error }}</p><button class="secondary-button" :disabled="loading" @click="generate">重试</button></div>
+    44	  <template v-if="result">
+    45	    <p v-if="anyRule" class="coach-badge">规则版（mock，未接真模型）· 以下为确定性规则结果，非 AI 分析</p>
+    46	    <article class="coach-card">
+    47	      <h2>薄弱专题</h2>
+    48	      <p class="coach-summary">{{ result.analysis.summary }}</p>
+    49	      <ul v-if="result.analysis.weakTopics?.length" class="coach-list">
+    50	        <li v-for="t in result.analysis.weakTopics.slice(0, 3)" :key="t.topicId"><strong>{{ t.name || t.topicId }}</strong><span class="coach-meta">样本 {{ t.sampleSize }} 条</span><p>{{ t.reason }}</p><p v-if="t.evidenceProblemIds?.length" class="coach-meta">证据题：{{ t.evidenceProblemIds.map(id => titleOf(id) ? `${titleOf(id)}（${id}）` : id).join('、') }}</p></li>
+    51	      </ul>
+    52	      <p v-else class="coach-meta">暂无可判断的薄弱专题，样本不足。</p>
+    53	      <h3>错因模式</h3>
+    54	      <ul v-if="result.analysis.errorPatterns?.length" class="coach-list">
+    55	        <li v-for="e in result.analysis.errorPatterns" :key="e.type"><strong>{{ e.type }}</strong><span class="coach-meta">{{ e.count }} 次</span><p>{{ e.advice }}</p></li>
+    56	      </ul>
+    57	      <p v-else class="coach-meta">暂未记录错因。</p>
+    58	    </article>
+    59	    <article class="coach-card">
+    60	      <h2>推荐题</h2>
+    61	      <ul v-if="result.recommend.items?.length" class="coach-list">
+    62	        <li v-for="i in result.recommend.items.slice(0, 3)" :key="i.problemId"><strong>{{ titleOf(i.problemId) || i.problemId }}</strong><span class="coach-kind" :class="i.kind === 'REDO' ? 'redo' : 'new'">{{ i.kind === 'REDO' ? '重做' : '新题' }}</span><p class="coach-meta">{{ i.problemId }}</p><p>{{ i.reason }}</p></li>
+    63	      </ul>
+    64	      <p v-else class="coach-meta">当前没有符合条件的候选题。</p>
+    65	    </article>
+    66	    <article class="coach-card">
+    67	      <h2>7 天计划</h2>
+    68	      <div v-for="d in result.plan.days ?? []" :key="d.day" class="coach-day">
+    69	        <h3>第 {{ d.day }} 天 <span class="coach-meta">{{ d.tasks.reduce((s, t) => s + t.estimatedMinutes, 0) }} 分钟</span></h3>
+    70	        <ul v-if="d.tasks.length" class="coach-list"><li v-for="t in d.tasks" :key="t.problemId"><strong>{{ titleOf(t.problemId) || t.problemId }}</strong><span class="coach-kind" :class="t.action === 'REDO' ? 'redo' : 'new'">{{ t.action === 'REDO' ? '重做' : '新题' }}</span><span class="coach-meta">约 {{ t.estimatedMinutes }} 分钟</span><p>{{ t.reason }}</p></li></ul>
+    71	        <p v-else class="coach-meta">休息或自由练习</p>
+    72	      </div>
+    73	    </article>
+    74	  </template>
+    75	</section>
+    76	</template>
+
+exec
+/bin/zsh -lc "git diff -- src/App.vue src/style.css; cat docs/dev-report-backend.md; nl -ba backend/src/main/java/cn/algoflow/coach/Models.java; nl -ba backend/src/main/java/cn/algoflow/coach/CoachController.java; rg -n 'legacyCompletedIds|completedIds|coach|openProblem|selectedProblem|schemaVersion|localStorage' src/App.vue src/lib backend/src/main/java; cat package.json" in /Users/xiongmengyao/Desktop/AlgoFlow
+ succeeded in 0ms:
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-sctEDU5s' (errno=Operation not permitted)
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-HFZPLYnz' (errno=Operation not permitted)
+diff --git a/src/App.vue b/src/App.vue
+index 83c4ec3..0ea305f 100644
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -20,6 +20,7 @@ import PracticePage from './pages/PracticePage.vue'
+ import TrainingSettingsPage from './pages/TrainingSettingsPage.vue'
+ import ReviewPage from './pages/ReviewPage.vue'
+ import ProfilePage from './pages/ProfilePage.vue'
++import CoachPage from './pages/CoachPage.vue'
+ import PracticeForm from './components/PracticeForm.vue'
+ import { appendSession, editSession, deleteSession } from './lib/practice.js'
+ import SmoothSelect from './components/SmoothSelect.vue'
+@@ -201,6 +202,7 @@ function exportArchive() {
+ const todayOverview = computed(() => learningStatistics(state.value.sessions ?? [], date.value))
+ const detail = ref(null)
+ const topicStatsOpen = ref(false)
++const coachOpen = ref(false)
+ const activeTab = ref('today')
+ const formDirty = ref(false)
+ const routeBase = () => `#/${activeTab.value}`
+@@ -234,6 +236,7 @@ function applyRoute() {
+   activeTab.value=['today','practice','review','profile'].includes(tab)?tab:'today'
+   browsingLibrary.value=activeTab.value==='practice' && view==='library'
+   topicStatsOpen.value=activeTab.value==='profile' && view==='topics'
++  coachOpen.value=activeTab.value==='profile' && view==='coach'
+   const enteringSettings = activeTab.value==='today' && view==='settings'
+   if (enteringSettings && !trainingSettingsOpen.value) trainingMessage.value = ''
+   trainingSettingsOpen.value=enteringSettings
+@@ -256,7 +259,7 @@ function navigate(url) {
+   if (!mayLeave()) return
+   rememberUI(); window.history.pushState({ui:window.history.state?.ui},'',url); applyRoute(); window.scrollTo(0,0)
+ }
+-function switchTab(tab) { if(tab!==activeTab.value || browsingLibrary.value || trainingSettingsOpen.value || topicStatsOpen.value) navigate(`#/${tab}`) }
++function switchTab(tab) { if(tab!==activeTab.value || browsingLibrary.value || trainingSettingsOpen.value || topicStatsOpen.value || coachOpen.value) navigate(`#/${tab}`) }
+ function showDetail(problem,source) {
+   if(!problem)return
+   detail.value={problem,source,explanation:source==='daily'?trainingReason.value+problem.focus:['profile','review','library'].includes(source)?problem.focus:reason.value}
+@@ -286,7 +289,7 @@ watch([activeTab, detail, trainingSettingsOpen], () => { calendarOpen.value = fa
+ <template>
+   <BottomSheet v-if="calendarOpen" title="训练日历" description="回顾每一天的学习积累" @close="calendarOpen = false"><TrainingCalendar :sessions="state.sessions ?? []" :today="date" /></BottomSheet>
+   <ConfirmDialog v-if="pendingDelete" title="删除训练记录？" description="删除后无法恢复，确定要删除这条记录吗？" confirm-label="删除" danger :error="deleteError" :busy="deletingRecord" :fallback-focus="deleteFocusFallback" @cancel="pendingDelete = null" @confirm="removeRecord" />
+-  <ClearDataDialog v-if="clearingData" :error="clearError" @cancel="clearingData = false" @confirm="confirmClearData" /><CompletionCelebration v-if="celebrate" @close="celebrate = false" /><AppShell :active="activeTab" :secondary="!!detail || topicStatsOpen" @navigate="switchTab"><div class="page-shell">
++  <ClearDataDialog v-if="clearingData" :error="clearError" @cancel="clearingData = false" @confirm="confirmClearData" /><CompletionCelebration v-if="celebrate" @close="celebrate = false" /><AppShell :active="activeTab" :secondary="!!detail || topicStatsOpen || coachOpen" @navigate="switchTab"><div class="page-shell">
+     <header class="brand-row"><a class="brand" :href="routeBase()" @click.prevent="navigate(routeBase())" aria-label="AlgoFlow 首页"><span class="brand-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 14c8 0 10-2 10-6"/></svg></span>AlgoFlow</a><button class="date-pill calendar-trigger" aria-label="查看训练日历" aria-haspopup="dialog" :aria-expanded="calendarOpen" @click="calendarOpen = true">{{ todayLabel }}</button></header>
+     <main v-if="recording && detail" class="detail-page">
+       <button class="secondary-button back-button" @click="closeRecording">← 返回题目详情</button>
+@@ -332,7 +335,8 @@ watch([activeTab, detail, trainingSettingsOpen], () => { calendarOpen.value = fa
+       </section>
+       <ReviewPage v-show="activeTab === 'review'" :sessions="state.sessions ?? []" @open="problem => showDetail(problem, 'review')" />
+       <section v-if="topicStatsOpen" class="topic-stats-page"><button class="library-return" @click="navigate('#/profile')">← 返回我的</button><h1>专题训练统计</h1><LearningStatistics all-topics :sessions="state.sessions ?? []" :today="date" /></section>
+-      <ProfilePage v-show="activeTab === 'profile' && !topicStatsOpen"><section class="greeting"><h1>我的</h1><p class="intro">你的学习档案</p></section><LearningStatistics :sessions="state.sessions ?? []" :today="date" :current-topic="training?.confirmed ? training.topicId : undefined" @view-all="navigate('#/profile/topics')" @settings="navigate('#/today/settings')" /><article class="preview"><h2>数据管理</h2><button class="secondary-button" @click="exportArchive">导出训练档案 JSON</button><BackupImport :state="state" @confirm="confirmBackupImport" /><button class="danger-button clear-data-entry" @click="clearError = ''; clearingData = true">清空全部数据</button><p v-if="importNotice" role="status">{{ importNotice }}</p><p>数据只保存在当前浏览器和当前地址，可通过 JSON 备份手动迁移。手动结果不代表 OJ 官方判题。</p></article><section class="more-section"><button class="secondary-button" @click="switchTab('review')">查看训练档案</button></section></ProfilePage>
++      <CoachPage v-if="coachOpen" :state="state" @back="navigate('#/profile')" />
++      <ProfilePage v-show="activeTab === 'profile' && !topicStatsOpen && !coachOpen"><section class="greeting"><h1>我的</h1><p class="intro">你的学习档案</p></section><LearningStatistics :sessions="state.sessions ?? []" :today="date" :current-topic="training?.confirmed ? training.topicId : undefined" @view-all="navigate('#/profile/topics')" @settings="navigate('#/today/settings')" /><article class="preview"><h2>数据管理</h2><button class="secondary-button" @click="exportArchive">导出训练档案 JSON</button><BackupImport :state="state" @confirm="confirmBackupImport" /><button class="danger-button clear-data-entry" @click="clearError = ''; clearingData = true">清空全部数据</button><p v-if="importNotice" role="status">{{ importNotice }}</p><p>数据只保存在当前浏览器和当前地址，可通过 JSON 备份手动迁移。手动结果不代表 OJ 官方判题。</p></article><section class="more-section"><button class="secondary-button" @click="switchTab('review')">查看训练档案</button><button class="secondary-button coach-entry" @click="navigate('#/profile/coach')">AI 教练</button></section></ProfilePage>
+     </main>
+   </div></AppShell>
+ </template>
+diff --git a/src/style.css b/src/style.css
+index 41c7460..e8cbd9b 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -160,3 +160,14 @@ body .app-shell .today-welcome{padding:28px 0 24px;}body .app-shell .today-welco
+ .tabbar{background:#FFFFFFf5;border-color:#E8ECF4;border-radius:0;box-shadow:0 -2px 16px #202b3f0d;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));}.tabbar button{min-height:56px;gap:4px;border-radius:12px;color:#9AA6B8}.tabbar button.active{background:transparent;color:#6658DB}.tabbar button.active svg{background:#F0EDFF;box-sizing:content-box;padding:5px 16px;border-radius:12px;margin-top:-5px}.tabbar strong{font-size:11px}.tabbar svg{width:22px;height:22px}.notice{background:#FFF6E8;color:#8b6015!important;border-color:#F0D7AC}.app-shell{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.secondary-shell{padding-bottom:24px}button:focus-visible,a:focus-visible{outline-color:#9c8eed}
+ @media(max-width:599px){body .app-shell .page-shell{padding-left:20px;padding-right:20px}.daily-card{padding:0}.daily-card h2{font-size:21px}.date-pill{font-size:10px;}}
+ .danger-button{width:100%;min-height:48px;border:1px solid #F0CDD1;border-radius:14px;background:#FFF0F1;color:#9F3044;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.danger-button:hover{background:#FBE3E6}.clear-data-entry{margin-top:22px}
++
++/* AI 教练页 */
++.coach-page{padding-top:24px;display:grid;gap:16px;color:#202B3F}.coach-page h1{font-size:27px;margin:0}.coach-intro,.coach-empty{margin:0;font-size:13px;line-height:1.7;color:#68768D}.coach-empty{padding:16px;border:1px dashed #D5DBE8;border-radius:16px;background:#F7F9FD}
++.coach-form{display:grid;gap:12px;padding:18px;border:1px solid #E8ECF4;border-radius:20px;background:#fff}.coach-form label{display:grid;gap:8px;font-size:13px;color:#68768D}.coach-form input[type=number]{min-height:44px;padding:0 12px;border:1px solid #E2DDF8;border-radius:12px;font:inherit;font-size:16px;color:#202B3F;background:#fff}.coach-form .coach-toggle{display:flex;align-items:center;gap:8px}.coach-toggle input{width:20px;height:20px;accent-color:#6658DB}
++.coach-submit{width:100%;min-height:46px;border:0;border-radius:14px;background:#6658DB;color:#fff;justify-content:center}.coach-submit:disabled{opacity:.6}
++.coach-error{padding:14px 16px;border:1px solid #F3C9CF;border-radius:16px;background:#FDF0F2;color:#8F1D2C;font-size:13px;display:grid;gap:10px}.coach-error p{margin:0}
++.coach-badge{margin:0;padding:10px 14px;border-radius:12px;background:#FFF0D8;color:#B65A0A;font-size:12.5px;font-weight:600;line-height:1.6}
++.coach-card{padding:18px;border:1px solid #E8ECF4;border-radius:20px;background:#fff;box-shadow:0 6px 20px #202b3f10}.coach-card h2{font-size:18px;margin:0 0 10px}.coach-card h3{font-size:14px;margin:16px 0 8px}.coach-summary{font-size:13px;line-height:1.7;color:#68768D;margin:0 0 8px}
++.coach-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.coach-list li{padding:12px;border-radius:14px;background:#F7F9FD;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.coach-list strong{margin-right:8px}.coach-list p{margin:4px 0 0}.coach-meta{font-size:11.5px;color:#8391A7;font-weight:400}
++.coach-kind{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;font-size:11px}.coach-kind.new{background:#F0EDFF;color:#6658DB}.coach-kind.redo{background:#FFF0D8;color:#B65A0A}
++.coach-day+.coach-day{border-top:1px solid #E8ECF4}.coach-entry{margin-top:10px}
+# mock 后端开发报告
+
+日期：2026-12-26。只改动 backend/ 与本报告。已完整阅读决策规格和 README；未改动前端、现有 tests/ 或题库。开始时 main 上已有多项未跟踪文件，均保留。尝试创建 codex/backend-mock 分支，因 .git 写权限受限失败，升级权限请求被拒绝，当前仍在原分支；未提交代码。
+
+## 实现
+
+Spring Boot 3.5.16、Java 17、Gradle Groovy 工程。默认且当前唯一运行模式是规则 mock：所有教练响应 mode=RULE_FALLBACK，health 的 mock/modelConfigured 从配置读取，默认 true/false。没有模型客户端、密钥读取或外部模型请求，笔记不参与规则决策。mock 是随输入变化的确定性结果，不是固定虚构题号。
+
+确定性统计：数组最后一条决定完成状态；不排序日期；legacyCompletedIds 仅对无记录的题兜底（接口的可选兼容扩展）。最新 AC 且掌握不足 80 或非独立完成才待复习；独立 AC 查全历史；掌握度省略时使用 selfRating×20。
+
+分析按末级专题汇总，返回证据题号、训练记录样本数，至少三条记录前明确证据不足；区分反复失败、AC 后依赖辅助/掌握不足、练得少。专题可能重叠，不能相加。错因按每条训练中去重后的类型计数。推荐优先未通过、待复习，再补专题新题，同级按 id 排序；过滤专题和难度后无候选返回空数组，不放宽条件。未通过且有历史记录的题标 REDO，NEW 必定未完成且未练过。
+
+计划固定七天，按相同优先级分配不重复的真实候选；每题分配最多 25 分钟，当天已有任务且余数不足 15 分钟时留空，每天总数不超过预算；候选耗尽后任务为空，不编造题目。规格“先修未通过”指先修复未通过题，已按该优先级实现。
+
+题库启动时读取 ../src/data/problem-catalog.json；CATALOG_PATH 可覆盖，路径相对进程工作目录。未复制题库。topic-names.json 使用 src/data/topics.js 中 id/name 对应关系提取，仅是名称快照；未知名称回退 topicId。更新专题后需要同步名称快照。
+
+## 文件清单
+
+- backend/settings.gradle、build.gradle、.gitignore：构建配置，忽略本地构建产物。
+- backend/src/main/resources/application.properties：端口、题库路径、CORS 配置。
+- backend/src/main/resources/topic-names.json：来源于现有专题树的名称映射。
+- backend/src/main/java/cn/algoflow/coach/CoachApplication.java：启动入口。
+- 同目录 Models.java：完整 Session、校验与结构化响应 DTO。
+- Catalog.java：启动时只读题库索引与专题名称。
+- Statistics.java：确定性统计层。
+- CoachService.java：分析、真实候选、七天计划。
+- CoachController.java、WebConfiguration.java、ApiErrors.java：四接口、CORS、400 ProblemDetail。
+- CoachAiService.java、CoachTools.java：未接线的 AI Service 接口及三个只读 @Tool；工具实例按请求创建，不以单例保存训练档案。
+- backend/src/test/java/cn/algoflow/coach/CoachTest.java：五项规则测试，包括完成顺序、待复习、历史独立 AC、缺省掌握度、真实推荐/计划和空样本。
+- 同目录 CoachHttpTest.java：health、空数组、未知字段、缺字段/非法 count/坏 JSON 的 HTTP 验证。
+
+## 版本依据与 AI 边界
+
+固定依赖 dev.langchain4j:langchain4j:1.17.2（非 beta）。[Maven Central 版本页](https://central.sonatype.com/artifact/dev.langchain4j/langchain4j/1.17.2) 与[核心版本页](https://central.sonatype.com/artifact/dev.langchain4j/langchain4j-core/1.17.2)可核查；[官方稳定性说明](https://github.com/langchain4j/langchain4j/blob/main/docs/docs/stability-and-versioning.md)说明 langchain4j/core 为稳定模块并以 Java 17 编译。[官方入门](https://docs.langchain4j.dev/get-started/)要求 Java 17+。不引入 beta Spring 集成或 provider starter，避免自动要求密钥；Spring Boot 负责普通 Java 组件，AI Service 仅保留接口。
+
+Spring Boot 3.5.16 使用本机缓存存在的 3.5 系列固定版本，[3.5 官方要求](https://docs.spring.io/spring-boot/3.5/system-requirements.html)对应 Java 17 和 Gradle 8（8.4+）；建议 Gradle 8.14.8。尚未成功解析依赖或编译，因此兼容性最终以本机测试结果为准。
+
+未来真模型的客户端、25 秒超时、最多四轮工具、输出校验与失败重试一次仍未实现；coach.mock 仅描述配置状态，当前没有真模型实现，不得把接口骨架视为真模型已接通。
+
+## 本机启动与测试
+
+本轮 Wrapper 生成和测试都未成功：Gradle 在执行构建前报 Failed to load native library 'libnative-platform.dylib' for Mac OS X aarch64；权限提升请求被拒绝。没有测试通过结论，也没有实际 HTTP 启动联调结论。未创建伪造 Wrapper。请使用已安装的 Java 17 与 Gradle 8.14.8（不要直接使用本机 PATH 中的 Gradle 9）执行：
+
+```bash
+cd backend
+gradle --version  # 确认 8.14.8，且 JVM 为 17
+gradle wrapper --gradle-version 8.14.8
+./gradlew test
+./gradlew bootRun
+```
+
+若未生成 Wrapper，也可 `gradle test`、`gradle bootRun`。第一次需访问 Maven Central 和 Gradle 分发站。默认端口 8080；可设 PORT。换工作目录运行时必须设 CATALOG_PATH 为绝对题库路径；默认路径要求从 backend/ 启动。测试同样从 backend/ 执行，读取仓库中的真实题库，不另存副本。
+
+## 接口示例
+
+下面 Session 可完整用于三个接口；updatedAt 可省略；未知 JSON 属性会忽略。masteryPercent、durationSeconds、errorTypes、note 可省略或为 null；selfRating 必填 1–5，其余标识、日期字符串、结果、来源、完成方式必填。recordedAt/updatedAt 原样接收，不解析排序；前端应继续发送原有 ISO 时间。verdict 支持 AC/WA/TLE/UNFINISHED，assistanceLevel 支持 INDEPENDENT/HINT/SOLUTION。
+
+POST /api/coach/analysis：
+
+```json
+{"sessions":[{"id":"demo-1","problemId":"LUOGU:P2249","recordedAt":"2026-12-26T10:00:00+08:00","verdict":"WA","source":"MANUAL","assistanceLevel":"INDEPENDENT","selfRating":2,"masteryPercent":40,"durationSeconds":900,"errorTypes":["边界错误"],"note":"边界检查","updatedAt":"2026-12-26T10:00:00+08:00"}],"limit":3}
+```
+
+对应规则响应：
+
+```json
+{"mode":"RULE_FALLBACK","weakTopics":[{"topicId":"binary-search","name":"二分","reason":"练得少：证据不足，至少积累 3 次训练后再判断","evidenceProblemIds":["LUOGU:P2249"],"sampleSize":1}],"errorPatterns":[{"type":"边界错误","count":1,"advice":"复盘该类错因，重做引用题并检查边界与复杂度"}],"summary":"证据不足：训练样本少于 3 条；以下仅为规则建议"}
+```
+
+POST /api/coach/recommend，可将上述 sessions 原样传入；下面用不存在专题展示无候选契约：
+
+```json
+{"sessions":[],"count":1,"topicId":"no-such-topic"}
+```
+
+```json
+{"mode":"RULE_FALLBACK","items":[]}
+```
+
+有候选时 items 元素为 `{"problemId":"LUOGU:P2249","kind":"REDO","reason":"优先修复未通过题"}`（上述 WA 样本过滤 binary-search 时该题排在新题前）。difficulty 使用题库的中文原值，如“基础”；topicId 可用父专题。count 默认 3，范围 1–3；limit 默认 3，范围 1–3。
+
+POST /api/coach/review-plan：
+
+```json
+{"sessions":[],"days":7,"minutesPerDay":30,"topicId":"no-such-topic"}
+```
+
+```json
+{"mode":"RULE_FALLBACK","days":[{"day":1,"tasks":[]},{"day":2,"tasks":[]},{"day":3,"tasks":[]},{"day":4,"tasks":[]},{"day":5,"tasks":[]},{"day":6,"tasks":[]},{"day":7,"tasks":[]}]}
+```
+
+移除 topicId 即分配题库候选；任务结构 `{"problemId":"真实题号","action":"NEW 或 REDO","reason":"规则理由","estimatedMinutes":25}`。days 只允许 7；minutesPerDay 必填，范围 1–480。响应示例依代码契约编写，尚非实际运行抓包。
+
+GET /api/health：
+
+```json
+{"status":"UP","modelConfigured":false,"mock":true}
+```
+
+sessions 必须提供数组（可为空），最多 10000 条；空样本分析明确证据不足，推荐和计划仍可探索真实新题。未知 problemId 记录忽略，analysis summary 提示数量；缺失字段、count 越界、坏 JSON 返回 application/problem+json，包含 status=400 和 detail，不返回堆栈。
+
+## 前端联调注意与剩余风险
+
+- 默认 http://localhost:8080/api；展示 RULE_FALLBACK 标识。未设置鉴权、数据库、云同步、RAG 或聊天。
+- 允许 http/https localhost 和 127.0.0.1 任意端口，允许 Content-Type、Accept 请求头。其他域名用 FRONTEND_ORIGINS 逗号分隔精确来源，例如 https://example.com,http://192.168.1.10:5173；不带路径。未启用 Cookie credentials。
+- 手机访问需用电脑局域网 IP，并配置手机所用前端来源；HTTPS 页面不能请求 HTTP 后端，部署连通性需要另行验证。
+- 所有 sessions 按原数组顺序传入，勿按日期重排。后端不持久化档案，note 不影响规则且不作为指令。
+- 当前输出来自同一只读题库索引与过滤管道，确保真实题号；无模型响应重试逻辑，因为没有模型调用。真实模型接入时必须另加输出校验器再上线。
+- 尚需在允许 Gradle 执行/联网的环境完成依赖解析、编译、单元与 HTTP 测试，并生成 Wrapper。前端现有测试未运行，本轮未改动前端文件。
+
+
+## 2026-12-26 修复轮
+
+本轮完成用户清单 1–9，逐条审查对应、实现及测试见 [修复完成记录](dev/backend-fix-done.md)。仅修改 backend/、本报告及明确要求新增的完成记录；未修改 src/ 等前端文件。原有未跟踪文件保持原样，未提交或切换分支。
+
+本轮实际执行缓存 Gradle 8.14.8 的 `gradle test`，退出码 1：`Could not initialize native services / Failed to load native library 'libnative-platform.dylib' for Mac OS X aarch64`。失败发生在编译前。随后申请沙箱外运行被拒绝（approval request failed）。本轮新增测试未执行成功，不能宣称编译、测试或 HTTP 运行通过；未生成 Wrapper。
+
+配置新增 `coach.mock=${COACH_MOCK:true}`、`coach.model-configured=${COACH_MODEL_CONFIGURED:false}`，health 如实返回配置值；后者是显式配置声明，不执行模型探测。即使关闭 mock，也仍返回 RULE_FALLBACK，不调用模型。请求未知题号在三个接口统一过滤；只有 analysis 有 summary 字段，因此过滤提示仅在分析响应中显示。输出仍只从题库候选构造，NEW 排除全部完成题。
+
+上文接口示例仍为未经 HTTP 实测的契约示意：错因建议现在为“补测空集、最小最大值及临界边界，检查下标与条件”；单次 WA 的专题理由现在为“存在未通过题待修复：1 题；证据不足，至少积累 3 次训练后再判断”。每天预算小于 15 分钟时仍允许单个短任务；有任务后不足 15 分钟的余量留空。
+     1	package cn.algoflow.coach;
+     2	import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+     3	import jakarta.validation.Valid;
+     4	import jakarta.validation.constraints.*;
+     5	import java.util.List;
+     6	public final class Models {
+     7	    private Models() {}
+     8	    @JsonIgnoreProperties(ignoreUnknown = true)
+     9	    public record Session(@NotBlank String id, @NotBlank String problemId,
+    10	        @NotBlank String recordedAt, @NotBlank @Pattern(regexp="AC|WA|TLE|UNFINISHED") String verdict,
+    11	        @NotBlank String source, @NotBlank @Pattern(regexp="INDEPENDENT|HINT|SOLUTION") String assistanceLevel,
+    12	        @NotNull @Min(1) @Max(5) Integer selfRating, @Min(0) @Max(100) Integer masteryPercent,
+    13	        @Min(0) Integer durationSeconds, List<@NotBlank String> errorTypes, String note, String updatedAt) {
+    14	        public int mastery() { return masteryPercent == null ? selfRating * 20 : masteryPercent; }
+    15	    }
+    16	    public record Request(@NotNull @Size(max=10000) List<@NotNull @Valid Session> sessions,
+    17	        @Min(1) @Max(3) Integer limit, @Min(1) @Max(3) Integer count,
+    18	        String topicId, String difficulty, @Min(7) @Max(7) Integer days,
+    19	        @Min(1) @Max(480) Integer minutesPerDay, List<String> legacyCompletedIds) {}
+    20	    @JsonIgnoreProperties(ignoreUnknown=true)
+    21	    public record Problem(String id, String title, List<String> topicIds, List<String> leafTopicIds, String difficulty) {}
+    22	    public record WeakTopic(String topicId, String name, String reason, List<String> evidenceProblemIds, int sampleSize) {}
+    23	    public record ErrorPattern(String type, int count, String advice) {}
+    24	    public record Analysis(String mode, List<WeakTopic> weakTopics, List<ErrorPattern> errorPatterns, String summary) {}
+    25	    public record Item(String problemId, String kind, String reason) {}
+    26	    public record Recommendation(String mode, List<Item> items) {}
+    27	    public record Task(String problemId, String action, String reason, int estimatedMinutes) {}
+    28	    public record Day(int day, List<Task> tasks) {}
+    29	    public record Plan(String mode, List<Day> days) {}
+    30	}
+     1	package cn.algoflow.coach;
+     2	import jakarta.validation.Valid;
+     3	import org.springframework.beans.factory.annotation.Value;
+     4	import org.springframework.web.bind.annotation.*;
+     5	import java.util.Map;
+     6	import static cn.algoflow.coach.Models.*;
+     7	@RestController
+     8	@RequestMapping("/api")
+     9	public class CoachController {
+    10	    private final CoachService service;
+    11	    private final boolean mock, modelConfigured;
+    12	    public CoachController(CoachService service, @Value("${coach.mock}") boolean mock,
+    13	        @Value("${coach.model-configured}") boolean modelConfigured) {
+    14	        this.service=service; this.mock=mock; this.modelConfigured=modelConfigured;
+    15	    }
+    16	    @GetMapping("/health") public Map<String,Object> health() {
+    17	        return Map.of("status","UP","modelConfigured",modelConfigured,"mock",mock);
+    18	    }
+    19	    @PostMapping("/coach/analysis") public Analysis analysis(@Valid @RequestBody Request r) { return service.analysis(r); }
+    20	    @PostMapping("/coach/recommend") public Recommendation recommend(@Valid @RequestBody Request r) { return service.recommend(r); }
+    21	    @PostMapping("/coach/review-plan") public Plan plan(@Valid @RequestBody Request r) { return service.plan(r); }
+    22	}
+backend/src/main/java/cn/algoflow/coach/CoachAiService.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/CoachAiService.java:3:import static cn.algoflow.coach.Models.*;
+src/App.vue:32:// 使用适配器，浏览器禁用 localStorage 时也能正常显示页面。
+src/App.vue:33:const storage = { getItem: key => window.localStorage.getItem(key), setItem: (key, value) => window.localStorage.setItem(key, value) }
+src/App.vue:60:  const next = ensureTrainingChoice(training.value, localDate(), state.value.completedIds)
+src/App.vue:67:  const problem = drawRandom(draftSettings.value, state.value.completedIds)
+src/App.vue:79:const selectedProblem = computed(() => panel.value === 'daily' ? dailyProblem.value : randomProblem.value)
+src/App.vue:85:const remaining = computed(() => candidates({ topicId: randomTopic.value, difficulty: randomDifficulty.value }, state.value.completedIds).length)
+src/App.vue:88:const isTodayCompleted = p => !!p && training.value?.date === date.value && activity.value.completedIds.includes(p.id)
+src/App.vue:117:  randomProblem.value = drawRandom({ topicId: randomTopic.value, difficulty: randomDifficulty.value }, state.value.completedIds, randomProblem.value?.id)
+src/App.vue:124:  if (!selectedProblem.value) return ''
+src/App.vue:125:  if (panel.value === 'daily') return `${trainingReason.value}${selectedProblem.value.focus}`
+src/App.vue:127:  return `从「${filter?.topicId ? topicPath(filter.topicId) : '全部专题'} / ${filter?.difficulty || '全部难度'}」的未完成题目中随机抽取，不改变每日推荐。${selectedProblem.value.focus}`
+src/App.vue:184:    clearAppData(window.localStorage)
+src/App.vue:198:  const data = { schemaVersion: 1, exportedAt: new Date().toISOString(), learning: state.value, trainingChoice: training.value }
+src/App.vue:205:const coachOpen = ref(false)
+src/App.vue:224:  const restored = restoreRandomSnapshot(ui, state.value.completedIds)
+src/App.vue:239:  coachOpen.value=activeTab.value==='profile' && view==='coach'
+src/App.vue:262:function switchTab(tab) { if(tab!==activeTab.value || browsingLibrary.value || trainingSettingsOpen.value || topicStatsOpen.value || coachOpen.value) navigate(`#/${tab}`) }
+src/App.vue:292:  <ClearDataDialog v-if="clearingData" :error="clearError" @cancel="clearingData = false" @confirm="confirmClearData" /><CompletionCelebration v-if="celebrate" @close="celebrate = false" /><AppShell :active="activeTab" :secondary="!!detail || topicStatsOpen || coachOpen" @navigate="switchTab"><div class="page-shell">
+src/App.vue:334:        <ProblemLibrary v-model:view="libraryView" :completed-ids="state.completedIds" @open="problem => showDetail(problem, 'library')" />
+src/App.vue:338:      <CoachPage v-if="coachOpen" :state="state" @back="navigate('#/profile')" />
+src/App.vue:339:      <ProfilePage v-show="activeTab === 'profile' && !topicStatsOpen && !coachOpen"><section class="greeting"><h1>我的</h1><p class="intro">你的学习档案</p></section><LearningStatistics :sessions="state.sessions ?? []" :today="date" :current-topic="training?.confirmed ? training.topicId : undefined" @view-all="navigate('#/profile/topics')" @settings="navigate('#/today/settings')" /><article class="preview"><h2>数据管理</h2><button class="secondary-button" @click="exportArchive">导出训练档案 JSON</button><BackupImport :state="state" @confirm="confirmBackupImport" /><button class="danger-button clear-data-entry" @click="clearError = ''; clearingData = true">清空全部数据</button><p v-if="importNotice" role="status">{{ importNotice }}</p><p>数据只保存在当前浏览器和当前地址，可通过 JSON 备份手动迁移。手动结果不代表 OJ 官方判题。</p></article><section class="more-section"><button class="secondary-button" @click="switchTab('review')">查看训练档案</button><button class="secondary-button coach-entry" @click="navigate('#/profile/coach')">AI 教练</button></section></ProfilePage>
+backend/src/main/java/cn/algoflow/coach/ApiErrors.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/CoachController.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/CoachController.java:6:import static cn.algoflow.coach.Models.*;
+backend/src/main/java/cn/algoflow/coach/CoachController.java:12:    public CoachController(CoachService service, @Value("${coach.mock}") boolean mock,
+backend/src/main/java/cn/algoflow/coach/CoachController.java:13:        @Value("${coach.model-configured}") boolean modelConfigured) {
+backend/src/main/java/cn/algoflow/coach/CoachController.java:19:    @PostMapping("/coach/analysis") public Analysis analysis(@Valid @RequestBody Request r) { return service.analysis(r); }
+backend/src/main/java/cn/algoflow/coach/CoachController.java:20:    @PostMapping("/coach/recommend") public Recommendation recommend(@Valid @RequestBody Request r) { return service.recommend(r); }
+backend/src/main/java/cn/algoflow/coach/CoachController.java:21:    @PostMapping("/coach/review-plan") public Plan plan(@Valid @RequestBody Request r) { return service.plan(r); }
+backend/src/main/java/cn/algoflow/coach/Models.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/Models.java:19:        @Min(1) @Max(480) Integer minutesPerDay, List<String> legacyCompletedIds) {}
+backend/src/main/java/cn/algoflow/coach/Catalog.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/Catalog.java:9:import static cn.algoflow.coach.Models.*;
+backend/src/main/java/cn/algoflow/coach/Catalog.java:14:    public Catalog(ObjectMapper mapper, @Value("${coach.catalog-path}") String path) throws IOException {
+backend/src/main/java/cn/algoflow/coach/WebConfiguration.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/WebConfiguration.java:9:    public WebConfiguration(@Value("${coach.frontend-origins:}") String origins) { this.origins=origins; }
+backend/src/main/java/cn/algoflow/coach/Statistics.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/Statistics.java:3:import static cn.algoflow.coach.Models.*;
+backend/src/main/java/cn/algoflow/coach/CoachApplication.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/CoachTools.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/CoachTools.java:4:import static cn.algoflow.coach.Models.*;
+backend/src/main/java/cn/algoflow/coach/CoachService.java:1:package cn.algoflow.coach;
+backend/src/main/java/cn/algoflow/coach/CoachService.java:4:import static cn.algoflow.coach.Models.*;
+backend/src/main/java/cn/algoflow/coach/CoachService.java:12:            r.legacyCompletedIds() == null ? List.of() : r.legacyCompletedIds().stream()
+backend/src/main/java/cn/algoflow/coach/CoachService.java:18:        long ignoredLegacy = input.legacyCompletedIds() == null ? 0 : input.legacyCompletedIds().size() - r.legacyCompletedIds().size();
+backend/src/main/java/cn/algoflow/coach/CoachService.java:19:        Statistics stats = Statistics.from(r.sessions(), r.legacyCompletedIds());
+backend/src/main/java/cn/algoflow/coach/CoachService.java:65:        Statistics s = Statistics.from(r.sessions(),r.legacyCompletedIds());
+src/lib/coachApi.js:40:    legacyCompletedIds: [...(state?.legacyCompletedIds ?? state?.completedIds ?? [])],
+src/lib/coachApi.js:45:export const analysis = payload => request('/coach/analysis', payload)
+src/lib/coachApi.js:46:export const recommend = (payload, count = 3) => request('/coach/recommend', { ...payload, count })
+src/lib/coachApi.js:47:export const reviewPlan = (payload, minutesPerDay = 60) => request('/coach/review-plan', { ...payload, days: 7, minutesPerDay })
+src/lib/trainingChoice.js:5:export function ensureTrainingChoice(saved, date, completedIds, rng = Math.random) {
+src/lib/trainingChoice.js:10:  const problem = drawRandom(filters, completedIds, saved?.date !== date ? saved?.problemId ?? '' : '', rng)
+src/lib/recommendations.js:7:export const initialState = () => ({ version: 1, settings: defaultSettings(), completedIds: [], daily: null })
+src/lib/recommendations.js:10:export function candidates({ topicId = '', difficulty = '' } = {}, completedIds = [], bank = problems) {
+src/lib/recommendations.js:11:  return bank.filter(p => (!topicId || p.topicIds.includes(topicId)) && (!difficulty || p.difficulty === difficulty) && !completedIds.includes(p.id))
+src/lib/recommendations.js:17:  const problem = candidates(state.settings, state.completedIds, bank)[0]
+src/lib/recommendations.js:21:export function drawRandom(filters, completedIds, previousId = '', rng = Math.random, bank = problems) {
+src/lib/recommendations.js:22:  const pool = candidates(filters, completedIds, bank)
+src/lib/recommendations.js:30:  return { ...state, completedIds: state.completedIds.includes(problemId)
+src/lib/recommendations.js:31:    ? state.completedIds.filter(id => id !== problemId) : [...state.completedIds, problemId] }
+src/lib/recommendations.js:39:    if (!value || value.version !== 1 || !validSettings(value.settings) || !Array.isArray(value.completedIds)) throw new Error('invalid state')
+src/lib/recommendations.js:40:    const completedIds = [...new Set(value.completedIds.filter(id => problems.some(p => p.id === id)))]
+src/lib/recommendations.js:45:    const state = { version: 1, settings: value.settings, completedIds, legacyCompletedIds: value.legacyCompletedIds ?? completedIds, sessions, daily: validDaily ? daily : null }
+src/lib/recommendations.js:46:    state.completedIds = completedFromPractice(state)
+src/lib/backupImport.js:22: if(!object(value)||value.schemaVersion!==1||!object(value.learning)||value.learning.version!==1)fail('不支持的备份结构或版本，仅支持版本 1。')
+src/lib/backupImport.js:24: if(!Array.isArray(l.completedIds)||!Array.isArray(l.sessions??[])||(l.sessions?.length??0)>20000)fail('训练记录或完成列表结构无效。')
+src/lib/backupImport.js:25: const legacy=l.legacyCompletedIds??l.completedIds
+src/lib/backupImport.js:26: if(!Array.isArray(legacy)||[...l.completedIds,...legacy].some(id=>!text(id,200)||!known.has(id)))fail('完成列表包含无效或未知题目 ID。')
+src/lib/backupImport.js:27: return {sessions:(l.sessions??[]).map(validateSession),legacyCompletedIds:[...new Set(legacy)]}
+src/lib/backupImport.js:36: const legacy=[...new Set([...(local.legacyCompletedIds??local.completedIds??[]),...backup.legacyCompletedIds])]
+src/lib/backupImport.js:37: const next={...local,sessions,legacyCompletedIds:legacy};next.completedIds=completedFromPractice(next)
+src/lib/backupImport.js:38: return {next,total:backup.sessions.length,added:additions.length,duplicates,conflicts,legacyAdded:legacy.length-new Set(local.legacyCompletedIds??local.completedIds??[]).size}
+src/lib/randomSnapshot.js:3:export function restoreRandomSnapshot(ui, completedIds) {
+src/lib/randomSnapshot.js:8:  const problem = filtersValid && ui?.randomId ? candidates(filters, completedIds).find(p=>p.id===ui.randomId) ?? null : null
+src/lib/dailyActivity.js:25:    completedIds: [...latestToday.values()].filter(s => s.verdict === 'AC').map(s => s.problemId) }
+src/lib/practice.js:4:  const ids = new Set(state.legacyCompletedIds ?? state.completedIds ?? [])
+src/lib/practice.js:17:  const next = { ...state, legacyCompletedIds: state.legacyCompletedIds ?? [...state.completedIds], sessions: [...(state.sessions ?? []), session] }
+src/lib/practice.js:18:  return { ...next, completedIds: completedFromPractice(next) }
+src/lib/practice.js:25:  return { ...next, completedIds: completedFromPractice(next) }
+src/lib/practice.js:29:  return { ...next, completedIds: completedFromPractice(next) }
+{
+  "name": "algoflow",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "vite": "^8.3.6"
+  }
+}
+
+codex
+请求字段、笔记开关和规则版标签与当前后端契约基本一致。发现两处异步控制缺口：15 秒计时在收到响应头后就被清除，未覆盖响应体读取；三请求中任一个失败就会解除提交锁，其余请求可能仍在运行。我会继续核实复现条件，以及推荐题进入详情的入口和改动边界。
+exec
+/bin/zsh -lc "nl -ba src/lib/backupImport.js | head -40; nl -ba src/App.vue | sed -n '200,288p'; git diff --name-only; npm test" in /Users/xiongmengyao/Desktop/AlgoFlow
+ succeeded in 199ms:
+     1	import { problems } from '../data/problems.js'
+     2	import { completedFromPractice } from './practice.js'
+     3	const object = v => v && typeof v === 'object' && !Array.isArray(v)
+     4	const known = new Set(problems.map(p=>p.id))
+     5	const validDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(v) && Number.isFinite(Date.parse(v))
+     6	const text = (v,max=10000) => typeof v==='string' && v.length<=max
+     7	function fail(message){throw Error(message)}
+     8	function validateSession(s,index){
+     9	 const prefix=`第 ${index+1} 条训练记录：`
+    10	 if(!object(s)||!text(s.id,200)||!s.id.trim()||!text(s.problemId,200)||!known.has(s.problemId))fail(prefix+'记录 ID 无效或题目 ID 不在当前题库，请更新题库后再导入。')
+    11	 if(!validDate(s.recordedAt)||(s.updatedAt!==undefined&&!validDate(s.updatedAt)))fail(prefix+'时间格式无效。')
+    12	 if(s.source!=='MANUAL'||!['AC','WA','TLE','UNFINISHED'].includes(s.verdict)||!['INDEPENDENT','HINT','SOLUTION'].includes(s.assistanceLevel))fail(prefix+'结果、来源或完成方式无效。')
+    13	 if(!Number.isInteger(s.selfRating)||s.selfRating<1||s.selfRating>5)fail(prefix+'掌握等级无效。')
+    14	 if(s.masteryPercent!==undefined&&(!Number.isInteger(s.masteryPercent)||s.masteryPercent<0||s.masteryPercent>100))fail(prefix+'掌握百分比无效。')
+    15	 if(s.durationSeconds!==null&&(!Number.isInteger(s.durationSeconds)||s.durationSeconds<0||s.durationSeconds>604800))fail(prefix+'耗时无效。')
+    16	 if(!Array.isArray(s.errorTypes)||s.errorTypes.length>30||s.errorTypes.some(v=>!text(v,100))||!text(s.note))fail(prefix+'错因或笔记无效。')
+    17	 return {id:s.id,problemId:s.problemId,recordedAt:s.recordedAt,source:s.source,verdict:s.verdict,assistanceLevel:s.assistanceLevel,selfRating:s.selfRating,...(s.masteryPercent===undefined?{}:{masteryPercent:s.masteryPercent}),durationSeconds:s.durationSeconds,errorTypes:[...s.errorTypes],note:s.note,...(s.updatedAt===undefined?{}:{updatedAt:s.updatedAt})}
+    18	}
+    19	export function parseBackup(raw){
+    20	 if(raw.length>5*1024*1024)fail('备份文件超过 5 MB。')
+    21	 let value;try{value=JSON.parse(raw)}catch{fail('无法解析 JSON，请选择 AlgoFlow 导出的备份文件。')}
+    22	 if(!object(value)||value.schemaVersion!==1||!object(value.learning)||value.learning.version!==1)fail('不支持的备份结构或版本，仅支持版本 1。')
+    23	 const l=value.learning
+    24	 if(!Array.isArray(l.completedIds)||!Array.isArray(l.sessions??[])||(l.sessions?.length??0)>20000)fail('训练记录或完成列表结构无效。')
+    25	 const legacy=l.legacyCompletedIds??l.completedIds
+    26	 if(!Array.isArray(legacy)||[...l.completedIds,...legacy].some(id=>!text(id,200)||!known.has(id)))fail('完成列表包含无效或未知题目 ID。')
+    27	 return {sessions:(l.sessions??[]).map(validateSession),legacyCompletedIds:[...new Set(legacy)]}
+    28	}
+    29	const stable=v=>JSON.stringify(v,(_,value)=>object(value)?Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b))):value)
+    30	export function planImport(local,backup){
+    31	 const sessions=[...(local.sessions??[])],byId=new Map(sessions.map(s=>[s.id,s]))
+    32	 let duplicates=0;const conflicts=[],additions=[]
+    33	 for(const s of backup.sessions){const old=byId.get(s.id);if(old){if(stable(old)===stable(s))duplicates++;else conflicts.push(s.id)}else{byId.set(s.id,s);additions.push(s)}}
+    34	 // Only insert new rows; preserve the relative order and contents of every existing row.
+    35	 for(const s of additions.sort((a,b)=>Date.parse(a.recordedAt)-Date.parse(b.recordedAt))){const index=sessions.findIndex(old=>Date.parse(old.recordedAt)>Date.parse(s.recordedAt));if(index<0)sessions.push(s);else sessions.splice(index,0,s)}
+    36	 const legacy=[...new Set([...(local.legacyCompletedIds??local.completedIds??[]),...backup.legacyCompletedIds])]
+    37	 const next={...local,sessions,legacyCompletedIds:legacy};next.completedIds=completedFromPractice(next)
+    38	 return {next,total:backup.sessions.length,added:additions.length,duplicates,conflicts,legacyAdded:legacy.length-new Set(local.legacyCompletedIds??local.completedIds??[]).size}
+    39	}
+   200	  const a = document.createElement('a'); a.href = url; a.download = `AlgoFlow-${localDate()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
+   201	}
+   202	const todayOverview = computed(() => learningStatistics(state.value.sessions ?? [], date.value))
+   203	const detail = ref(null)
+   204	const topicStatsOpen = ref(false)
+   205	const coachOpen = ref(false)
+   206	const activeTab = ref('today')
+   207	const formDirty = ref(false)
+   208	const routeBase = () => `#/${activeTab.value}`
+   209	function routeFor(view = 'root', session = null) {
+   210	  const params = new URLSearchParams()
+   211	  if (detail.value) { params.set('problem', detail.value.problem.id); params.set('source', detail.value.source); params.set('reason', detail.value.explanation) }
+   212	  if (session) params.set('session', session.id)
+   213	  return view === 'root' ? routeBase() : `${routeBase()}/${view}?${params}`
+   214	}
+   215	function rememberUI() {
+   216	  window.history.replaceState({ ...window.history.state, ui: { libraryView: libraryView.value ? JSON.parse(JSON.stringify(libraryView.value)) : null, randomTopic:randomTopic.value, randomDifficulty:randomDifficulty.value, randomId:randomProblem.value?.id, randomAttempted:randomAttempted.value, randomResultFilters:randomResultFilters.value ? { ...randomResultFilters.value } : null, scroll:window.scrollY } }, '', window.location.href)
+   217	}
+   218	let restoringUI = false
+   219	function restoreUI() {
+   220	  const ui = window.history.state?.ui
+   221	  if (!ui) return
+   222	  restoringUI = true
+   223	  libraryView.value = ui.libraryView ?? null
+   224	  const restored = restoreRandomSnapshot(ui, state.value.completedIds)
+   225	  randomTopic.value=restored.topicId; randomDifficulty.value=restored.difficulty
+   226	  randomProblem.value=restored.problem; randomAttempted.value=restored.attempted
+   227	  randomResultFilters.value=restored.resultFilters; randomRestoreMessage.value=restored.message
+   228	  restoringUI = false
+   229	}
+   230	let acceptedUrl = window.location.hash
+   231	let acceptedState = window.history.state
+   232	function applyRoute() {
+   233	  refreshDay()
+   234	  const [path, query=''] = window.location.hash.replace(/^#\/?/,'').split('?')
+   235	  const [tab,view] = path.split('/')
+   236	  activeTab.value=['today','practice','review','profile'].includes(tab)?tab:'today'
+   237	  browsingLibrary.value=activeTab.value==='practice' && view==='library'
+   238	  topicStatsOpen.value=activeTab.value==='profile' && view==='topics'
+   239	  coachOpen.value=activeTab.value==='profile' && view==='coach'
+   240	  const enteringSettings = activeTab.value==='today' && view==='settings'
+   241	  if (enteringSettings && !trainingSettingsOpen.value) trainingMessage.value = ''
+   242	  trainingSettingsOpen.value=enteringSettings
+   243	  panel.value=activeTab.value==='practice'?'random':''
+   244	  const params=new URLSearchParams(query)
+   245	  const problem=problems.find(p=>p.id===params.get('problem'))
+   246	  detail.value=problem && ['problem','record'].includes(view) ? {problem,source:params.get('source') || 'daily',explanation:params.get('reason') || problem.focus}:null
+   247	  editingSession.value=(state.value.sessions ?? []).find(s=>s.id===params.get('session')) ?? null
+   248	  recording.value=!!detail.value && view==='record'
+   249	  formDirty.value=false; pendingDelete.value=null
+   250	  restoreUI()
+   251	  acceptedUrl=window.location.hash; acceptedState=window.history.state
+   252	  nextTick(()=>window.scrollTo(0,window.history.state?.ui?.scroll ?? 0))
+   253	}
+   254	watch(() => [randomTopic.value, randomDifficulty.value, randomProblem.value?.id, randomAttempted.value, JSON.stringify(randomResultFilters.value), JSON.stringify(libraryView.value)], () => {
+   255	  if (!restoringUI) rememberUI()
+   256	}, { flush: 'sync' })
+   257	function mayLeave() { return !formDirty.value || window.confirm('训练记录尚未保存，确定放弃修改？') }
+   258	function navigate(url) {
+   259	  if (!mayLeave()) return
+   260	  rememberUI(); window.history.pushState({ui:window.history.state?.ui},'',url); applyRoute(); window.scrollTo(0,0)
+   261	}
+   262	function switchTab(tab) { if(tab!==activeTab.value || browsingLibrary.value || trainingSettingsOpen.value || topicStatsOpen.value || coachOpen.value) navigate(`#/${tab}`) }
+   263	function showDetail(problem,source) {
+   264	  if(!problem)return
+   265	  detail.value={problem,source,explanation:source==='daily'?trainingReason.value+problem.focus:['profile','review','library'].includes(source)?problem.focus:reason.value}
+   266	  recordNotice.value=''; recordError.value=''
+   267	  navigate(routeFor('problem'))
+   268	}
+   269	function openRecording(session=null) { recordError.value=''; navigate(routeFor('record',session)) }
+   270	function closeRecording() { navigate(routeFor('problem')) }
+   271	function closeDetail() { navigate(detail.value?.source === 'library' ? '#/practice/library' : routeBase()) }
+   272	function onNavigation() {
+   273	  if (!mayLeave()) { window.history.pushState(acceptedState,'',acceptedUrl); return }
+   274	  applyRoute()
+   275	}
+   276	function beforeUnload(event) { if(formDirty.value){event.preventDefault();event.returnValue=''} }
+   277	onMounted(()=>{applyRoute();window.addEventListener('popstate',onNavigation);window.addEventListener('beforeunload',beforeUnload)})
+   278	onUnmounted(()=>{window.removeEventListener('popstate',onNavigation);window.removeEventListener('beforeunload',beforeUnload)})
+   279	refreshDay()
+   280	let timer
+   281	function onVisible() { if (document.visibilityState === 'visible') resumeDay() }
+   282	function onStorage(event) { if (event.key === null || ['algoflow:v1:learning', 'algoflow:v1:training-choice'].includes(event.key)) resumeDay() }
+   283	onMounted(() => { timer = window.setInterval(refreshDay, 60000); window.addEventListener('focus', resumeDay); window.addEventListener('pageshow', resumeDay); window.addEventListener('storage', onStorage); document.addEventListener('visibilitychange', onVisible) })
+   284	onUnmounted(() => { clearInterval(timer); window.removeEventListener('focus', resumeDay); window.removeEventListener('pageshow', resumeDay); window.removeEventListener('storage', onStorage); document.removeEventListener('visibilitychange', onVisible) })
+   285	const calendarOpen = ref(false)
+   286	watch([activeTab, detail, trainingSettingsOpen], () => { calendarOpen.value = false })
+   287	</script>
+   288	
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-jhEs1BNB' (errno=Operation not permitted)
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-dhpLZ7U8' (errno=Operation not permitted)
+src/App.vue
+src/style.css
+
+> algoflow@0.0.0 test
+> node --test tests/*.test.js
+
+✔ 非法结构、版本、字段、未知题目均拒绝 (1.426542ms)
+✔ 合并幂等，内部重复与冲突保留首次记录，不改原输入和设置 (8.917459ms)
+✔ 旧记录合并不会取代较新本地结果，本地冲突不覆盖 (0.237917ms)
+✔ 兼容旧完成标记与旧五级记录 (0.211292ms)
+✔ 新增两平台题目、专题引用及旧档案兼容 (5.029917ms)
+✔ 11月10日到11日：昨日AC不冒充今日完成，历史和累计统计保留 (1.68825ms)
+✔ 今日按本地日历日期归类，UTC日期不同也不偏移 (0.1465ms)
+✔ 今日完成按当日最近结果，重复训练去重，编辑删除会重新计算 (0.137375ms)
+✔ 跨月、跨年连续打卡与中断，任意记录结果算训练日 (0.075916ms)
+✔ 跨日生成新推荐，存在多个候选时避开昨日题目，锁定范围不变 (0.2685ms)
+✔ 分类浏览快照恢复层级、待选、搜索与列表，不混入长期设置 (0.659416ms)
+✔ 非法层级和专题安全恢复，旧快照兼容 (0.091708ms)
+✔ 旧标记兼容，重复训练独立保存，最近结果优先且不改原状态 (1.605416ms)
+✔ 必填与耗时校验 (0.282833ms)
+✔ 编辑保留 ID 与训练顺序，删除后恢复之前结果或旧标记 (1.614792ms)
+✔ 快照恢复保留有效筛选和题目 (0.570042ms)
+✔ 不存在、已完成、专题难度不匹配的旧结果被拒绝且不自动抽题 (0.392084ms)
+✔ 筛选修改清空结果及无候选刷新不复活旧题 (0.0645ms)
+✔ 多平台题库稳定 ID 唯一、原题域名正确 (3.764375ms)
+✔ 每日推荐保存后重载保持不变，修改设置与完成标记也不替换当天题目 (0.659708ms)
+✔ 已完成题被过滤，完成标记可撤销并持久化 (0.470791ms)
+✔ 随机专题难度筛选，不修改每日推荐；多候选不连续重复 (1.254084ms)
+✔ 无候选和候选全部完成均安全返回空；单候选允许重复 (3.105417ms)
+✔ 本地日期使用设备日历日期，跨月和跨年无 UTC 偏移 (0.80925ms)
+✔ 损坏存储、错误 schema、禁止读写均不崩溃并提供提示 (0.187333ms)
+✔ 失效题目记录重建，过期推荐按最新设置生成 (0.219292ms)
+✔ 分层专题聚合不重复，细分筛选正确，多标签题出现在各自分类 (0.644ms)
+✔ 旧版专题与推荐 ID 仍可读取，包括重新分类的并查集 (0.318042ms)
+✔ 统计真实次数、题目去重与独立AC，不把提示AC算独立 (3.263167ms)
+✔ 每个末级专题至少五道不同题目 (2.707625ms)
+✔ 跨日和重新加载持续保留确认专题与难度，过滤已完成题 (0.766333ms)
+✔ 无候选不回退其他专题，空状态和确认范围跨日保留 (0.430625ms)
+✔ 首次及未确认仍全范围随机，主动切换后沿用新范围 (0.414875ms)
+✔ 热力按本地日期去重AC，重复、WA及无日期旧标记不虚增 (1.177625ms)
+✔ 沿用现有编辑删除逻辑后重新派生热力，旧完成标记不丢失 (0.351083ms)
+✔ 训练档案按题去重，最近结果分类与低掌握度复习均来自记录 (0.690708ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.236833
+
+exec
+/bin/zsh -lc "node --input-type=module <<'JS'
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const api = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync('src/lib/coachApi.js','utf8')).toString('base64'));
+const state={sessions:[{id:'s',problemId:'p',recordedAt:'t',verdict:'AC',source:'MANUAL',assistanceLevel:'INDEPENDENT',selfRating:4,errorTypes:[],note:'笔'.repeat(201)}],legacyCompletedIds:['old']};
+const before=JSON.stringify(state);
+assert.equal(api.buildCoachPayload(state).sessions[0].note.length,200);
+assert.equal(api.buildCoachPayload(state,false).sessions[0].note,'');
+assert.equal(JSON.stringify(state),before);
+console.log('PASS: 笔记截断、关闭发送、原 state 不变');
+let timerCleared=false;
+const oldClear=globalThis.clearTimeout;
+globalThis.clearTimeout=(id)=>{timerCleared=true;oldClear(id)};
+globalThis.fetch=async()=>({ok:true,json:async()=>{assert.equal(timerCleared,true);return {mode:'RULE_FALLBACK'}}});
+await api.analysis({sessions:[]});
+console.log('CONFIRMED: res.json() 开始前超时计时器已被清除');
+JS" in /Users/xiongmengyao/Desktop/AlgoFlow
+ exited 1 in 15ms:
+Command denied by sandbox
+exec
+/bin/zsh -lc "node --input-type=module -e 'import fs from \"node:fs\"; import assert from \"node:assert/strict\"; const api=await import(\"data:text/javascript;base64,\"+Buffer.from(fs.readFileSync(\"src/lib/coachApi.js\",\"utf8\")).toString(\"base64\")); const state={sessions:[{note:\"笔\".repeat(201)}],legacyCompletedIds:[\"old\"]}; const before=JSON.stringify(state); assert.equal(api.buildCoachPayload(state).sessions[0].note.length,200); assert.equal(api.buildCoachPayload(state,false).sessions[0].note,\"\"); assert.equal(JSON.stringify(state),before); console.log(\"PASS: note truncation, opt-out, state unchanged\"); let cleared=false; const original=globalThis.clearTimeout; globalThis.clearTimeout=id=>{cleared=true;original(id)}; globalThis.fetch=async()=>({ok:true,json:async()=>{assert.equal(cleared,true);return {mode:\"RULE_FALLBACK\"}}}); await api.analysis({sessions:[]}); console.log(\"CONFIRMED: timeout cleared before JSON body read\");'" in /Users/xiongmengyao/Desktop/AlgoFlow
+ succeeded in 0ms:
+PASS: note truncation, opt-out, state unchanged
+CONFIRMED: timeout cleared before JSON body read
+
+codex
+# AlgoFlow 前端轮只读审查报告
+
+## 结论
+
+**暂不通过，需修复 P1 问题后复审。** 请求体、笔记控制、空档案展示和当前规则版标识基本符合要求；主要缺口是请求超时覆盖不完整、失败重试可能产生重叠请求，以及缺少推荐题进入详情的入口。
+
+本次未修改任何文件。实际运行 `npm test`，**36/36 通过**；另以内存 mock 验证了笔记截断、不发送笔记、原 state 不变，以及超时计时器提前清除的问题。未运行会写入产物的 build，未进行实际后端、浏览器或 iPhone 联调。
+
+## 逐条核对
+
+| 核对项 | 结果 | 审查依据 |
+|---|---|---|
+| 请求路径与配置 | 通过 | `coachApi.js` 使用 `VITE_COACH_API_BASE`，默认 `http://localhost:8080`，四个接口路径与 Controller 一致。 |
+| Session 字段 | 通过 | 映射全部 12 字段，`updatedAt` 按需发送；缺省掌握度、耗时为 `null`，符合当前后端 DTO。保留 sessions 原数组顺序。 |
+| legacy 完成标记 | 通过 | 优先传 `legacyCompletedIds`，缺省回退 `completedIds`；当前后端 `Models.Request` 明确接收该扩展字段。 |
+| 推荐与计划参数 | 通过 | `count:3`、`days:7`、每日分钟数默认 60，校验范围 1–480，与后端一致。 |
+| 笔记截断与不发送 | 通过 | 每条 `slice(0,200)`；勾选“不发送笔记”后传空串。映射生成新对象，未修改原档案；内存验证通过。 |
+| 防重复提交 | 部分通过 | loading 期间按钮禁用，函数也有入口锁；但 `Promise.all` 提前失败后，未完成请求仍可能运行，重试会再次提交。 |
+| 超时与错误重试 | 不通过 | 网络、HTTP 状态和坏 JSON 有中文提示及重试按钮；但 15 秒超时只覆盖收到响应头之前，未覆盖响应体读取。 |
+| `RULE_FALLBACK` 明示 | 当前 mock 通过 | 任一响应为规则降级时展示指定“规则版（mock，未接真模型）”文案。混合 AI/规则响应时，全局文案会错误地将全部结果称为规则结果。 |
+| 分析、推荐与计划展示 | 基本通过 | Top3、样本量、证据题、错因、summary、推荐标题与类型、每日任务和预计分钟数均有展示。 |
+| 一键进入推荐题详情 | 不通过 | 推荐题只有文字，无按钮、链接或打开事件；未满足决策规格。 |
+| 空档案与样本不足 | 静态通过 | 无记录时有提示且允许探索推荐；专题、错因、推荐和空日任务均有占位。样本不足提示依赖后端 summary/reason；未实际联调。 |
+| 现有逻辑与持久化边界 | 可见差异通过 | App 改动集中于入口、路由、挂载和底栏隐藏；CSS 仅追加 `.coach-*` 样式。未见既有推荐、记录、统计、localStorage 或 `schemaVersion:1` 导出逻辑被修改；依赖清单无已跟踪差异。 |
+| backend 修改边界 | 无法完整归因 | 当前整个 `backend/` 为未跟踪目录，缺少前端轮开始时的快照，不能独立证明该轮未改 backend。前端代码未发现写入 backend 的行为。 |
+
+## 必须再修清单
+
+### P0
+
+无发现。
+
+### P1
+
+1. **让 15 秒超时覆盖完整响应读取。**  
+   [coachApi.js:19](/Users/xiongmengyao/Desktop/AlgoFlow/src/lib/coachApi.js:19) 在 `fetch` 返回后立即清除计时器，随后才读取 `res.json()`。若服务端返回响应头后响应体停滞，页面会持续 loading，无法按期超时或重试。应在响应体读取完成后清理计时器，并统一处理读取期间的中止和网络错误。
+
+2. **避免失败后重试与上一批请求重叠。**  
+   [CoachPage.vue:27](/Users/xiongmengyao/Desktop/AlgoFlow/src/pages/CoachPage.vue:27) 使用 `Promise.all`；任一接口失败即进入 finally 解锁，但另外两个请求不会自动取消。应取消并收尾同批请求，或等待全部请求结束后再允许下一批；离开页面时也应清理在途请求。
+
+3. **补齐推荐题进入详情的操作。**  
+   [CoachPage.vue:62](/Users/xiongmengyao/Desktop/AlgoFlow/src/pages/CoachPage.vue:62) 仅展示推荐题信息。应通过页面事件接入 App 现有题目详情流程，让用户能一键打开题目，满足已拍板规格。
+
+### P2
+
+1. **按响应分别标明 mode。**  
+   [CoachPage.vue:45](/Users/xiongmengyao/Desktop/AlgoFlow/src/pages/CoachPage.vue:45) 将“任一规则响应”描述为“以下全部为规则结果”。混合模式会误标；未来真实降级也不一定属于 mock。应分别显示各模块模式，并区分 mock 与运行时降级。
+
+2. **处理合法大档案超过后端上限的情况。**  
+   现有备份允许最多 20,000 条训练记录，后端只接收 10,000 条；当前前端全量发送，超限后只会出现通用错误，重试仍失败。应增加明确的容量提示和处理策略；避免静默截断导致完成状态或分析口径改变。
+
+3. **补齐实际联调验收证据。**  
+   修复后验证三接口完整展示、延迟响应体、单接口失败后重试、空档案，以及 iPhone 可达性与布局。既有 36 项测试通过，尚不能证明新增教练页交互和 HTTP 联调通过。
+tokens used
+31,777

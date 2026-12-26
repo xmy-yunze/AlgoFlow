@@ -20,6 +20,7 @@ import PracticePage from './pages/PracticePage.vue'
 import TrainingSettingsPage from './pages/TrainingSettingsPage.vue'
 import ReviewPage from './pages/ReviewPage.vue'
 import ProfilePage from './pages/ProfilePage.vue'
+import CoachPage from './pages/CoachPage.vue'
 import PracticeForm from './components/PracticeForm.vue'
 import { appendSession, editSession, deleteSession } from './lib/practice.js'
 import SmoothSelect from './components/SmoothSelect.vue'
@@ -201,6 +202,7 @@ function exportArchive() {
 const todayOverview = computed(() => learningStatistics(state.value.sessions ?? [], date.value))
 const detail = ref(null)
 const topicStatsOpen = ref(false)
+const coachOpen = ref(false)
 const activeTab = ref('today')
 const formDirty = ref(false)
 const routeBase = () => `#/${activeTab.value}`
@@ -234,6 +236,7 @@ function applyRoute() {
   activeTab.value=['today','practice','review','profile'].includes(tab)?tab:'today'
   browsingLibrary.value=activeTab.value==='practice' && view==='library'
   topicStatsOpen.value=activeTab.value==='profile' && view==='topics'
+  coachOpen.value=activeTab.value==='profile' && view==='coach'
   const enteringSettings = activeTab.value==='today' && view==='settings'
   if (enteringSettings && !trainingSettingsOpen.value) trainingMessage.value = ''
   trainingSettingsOpen.value=enteringSettings
@@ -256,16 +259,23 @@ function navigate(url) {
   if (!mayLeave()) return
   rememberUI(); window.history.pushState({ui:window.history.state?.ui},'',url); applyRoute(); window.scrollTo(0,0)
 }
-function switchTab(tab) { if(tab!==activeTab.value || browsingLibrary.value || trainingSettingsOpen.value || topicStatsOpen.value) navigate(`#/${tab}`) }
+function switchTab(tab) { if(tab!==activeTab.value || browsingLibrary.value || trainingSettingsOpen.value || topicStatsOpen.value || coachOpen.value) navigate(`#/${tab}`) }
 function showDetail(problem,source) {
   if(!problem)return
   detail.value={problem,source,explanation:source==='daily'?trainingReason.value+problem.focus:['profile','review','library'].includes(source)?problem.focus:reason.value}
   recordNotice.value=''; recordError.value=''
   navigate(routeFor('problem'))
 }
+function openCoachProblem({ problemId, reason: why }) {
+  const problem = problems.find(p => p.id === problemId)
+  if (!problem) return
+  detail.value = { problem, source: 'coach', explanation: why || problem.focus }
+  recordNotice.value=''; recordError.value=''
+  navigate(routeFor('problem'))
+}
 function openRecording(session=null) { recordError.value=''; navigate(routeFor('record',session)) }
 function closeRecording() { navigate(routeFor('problem')) }
-function closeDetail() { navigate(detail.value?.source === 'library' ? '#/practice/library' : routeBase()) }
+function closeDetail() { navigate(detail.value?.source === 'library' ? '#/practice/library' : detail.value?.source === 'coach' ? '#/profile/coach' : routeBase()) }
 function onNavigation() {
   if (!mayLeave()) { window.history.pushState(acceptedState,'',acceptedUrl); return }
   applyRoute()
@@ -286,7 +296,7 @@ watch([activeTab, detail, trainingSettingsOpen], () => { calendarOpen.value = fa
 <template>
   <BottomSheet v-if="calendarOpen" title="训练日历" description="回顾每一天的学习积累" @close="calendarOpen = false"><TrainingCalendar :sessions="state.sessions ?? []" :today="date" /></BottomSheet>
   <ConfirmDialog v-if="pendingDelete" title="删除训练记录？" description="删除后无法恢复，确定要删除这条记录吗？" confirm-label="删除" danger :error="deleteError" :busy="deletingRecord" :fallback-focus="deleteFocusFallback" @cancel="pendingDelete = null" @confirm="removeRecord" />
-  <ClearDataDialog v-if="clearingData" :error="clearError" @cancel="clearingData = false" @confirm="confirmClearData" /><CompletionCelebration v-if="celebrate" @close="celebrate = false" /><AppShell :active="activeTab" :secondary="!!detail || topicStatsOpen" @navigate="switchTab"><div class="page-shell">
+  <ClearDataDialog v-if="clearingData" :error="clearError" @cancel="clearingData = false" @confirm="confirmClearData" /><CompletionCelebration v-if="celebrate" @close="celebrate = false" /><AppShell :active="activeTab" :secondary="!!detail || topicStatsOpen || coachOpen" @navigate="switchTab"><div class="page-shell">
     <header class="brand-row"><a class="brand" :href="routeBase()" @click.prevent="navigate(routeBase())" aria-label="AlgoFlow 首页"><span class="brand-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 14c8 0 10-2 10-6"/></svg></span>AlgoFlow</a><button class="date-pill calendar-trigger" aria-label="查看训练日历" aria-haspopup="dialog" :aria-expanded="calendarOpen" @click="calendarOpen = true">{{ todayLabel }}</button></header>
     <main v-if="recording && detail" class="detail-page">
       <button class="secondary-button back-button" @click="closeRecording">← 返回题目详情</button>
@@ -294,9 +304,9 @@ watch([activeTab, detail, trainingSettingsOpen], () => { calendarOpen.value = fa
       <PracticeForm :session="editingSession" :error="recordError" @dirty="formDirty = $event" @save="savePractice" @cancel="closeRecording" />
     </main>
     <main v-if="detail" v-show="!recording" class="detail-page">
-      <button ref="detailBackButton" class="secondary-button back-button" @click="closeDetail">← 返回{{ detail.source === 'library' ? '题库' : {today: '今日', practice: '刷题', review: '记录', profile: '我的'}[activeTab] }}</button>
+      <button ref="detailBackButton" class="secondary-button back-button" @click="closeDetail">← 返回{{ detail.source === 'library' ? '题库' : detail.source === 'coach' ? 'AI 教练' : {today: '今日', practice: '刷题', review: '记录', profile: '我的'}[activeTab] }}</button>
       <article class="preview">
-        <p class="problem-id">{{ detail.problem.id }} · {{ detail.source === 'library' ? '题库选题' : detail.source === 'daily' ? '每日推荐' : ['review','profile'].includes(detail.source) ? '训练档案' : '随机刷题' }}</p>
+        <p class="problem-id">{{ detail.problem.id }} · {{ detail.source === 'library' ? '题库选题' : detail.source === 'coach' ? 'AI 教练推荐' : detail.source === 'daily' ? '每日推荐' : ['review','profile'].includes(detail.source) ? '训练档案' : '随机刷题' }}</p>
         <h1 id="detail-title" tabindex="-1">{{ detail.problem.title }}</h1>
         <div class="tags"><span>来源：{{ detail.problem.platform }}</span><span>{{ detail.problem.difficulty }} · 自定分级</span><span v-for="id in detail.problem.leafTopicIds" :key="id">{{ topicPath(id) }}</span></div>
         <h2>推荐理由</h2><p>{{ detail.explanation }}</p><section class="ai-placeholder"><h2>AI 解题教练</h2><p>后续提供思路提示与解题引导，本版本尚未接入。</p></section>
@@ -332,7 +342,8 @@ watch([activeTab, detail, trainingSettingsOpen], () => { calendarOpen.value = fa
       </section>
       <ReviewPage v-show="activeTab === 'review'" :sessions="state.sessions ?? []" @open="problem => showDetail(problem, 'review')" />
       <section v-if="topicStatsOpen" class="topic-stats-page"><button class="library-return" @click="navigate('#/profile')">← 返回我的</button><h1>专题训练统计</h1><LearningStatistics all-topics :sessions="state.sessions ?? []" :today="date" /></section>
-      <ProfilePage v-show="activeTab === 'profile' && !topicStatsOpen"><section class="greeting"><h1>我的</h1><p class="intro">你的学习档案</p></section><LearningStatistics :sessions="state.sessions ?? []" :today="date" :current-topic="training?.confirmed ? training.topicId : undefined" @view-all="navigate('#/profile/topics')" @settings="navigate('#/today/settings')" /><article class="preview"><h2>数据管理</h2><button class="secondary-button" @click="exportArchive">导出训练档案 JSON</button><BackupImport :state="state" @confirm="confirmBackupImport" /><button class="danger-button clear-data-entry" @click="clearError = ''; clearingData = true">清空全部数据</button><p v-if="importNotice" role="status">{{ importNotice }}</p><p>数据只保存在当前浏览器和当前地址，可通过 JSON 备份手动迁移。手动结果不代表 OJ 官方判题。</p></article><section class="more-section"><button class="secondary-button" @click="switchTab('review')">查看训练档案</button></section></ProfilePage>
+      <CoachPage v-if="coachOpen" :state="state" @back="navigate('#/profile')" @open-problem="openCoachProblem" />
+      <ProfilePage v-show="activeTab === 'profile' && !topicStatsOpen && !coachOpen"><section class="greeting"><h1>我的</h1><p class="intro">你的学习档案</p></section><LearningStatistics :sessions="state.sessions ?? []" :today="date" :current-topic="training?.confirmed ? training.topicId : undefined" @view-all="navigate('#/profile/topics')" @settings="navigate('#/today/settings')" /><article class="preview"><h2>数据管理</h2><button class="secondary-button" @click="exportArchive">导出训练档案 JSON</button><BackupImport :state="state" @confirm="confirmBackupImport" /><button class="danger-button clear-data-entry" @click="clearError = ''; clearingData = true">清空全部数据</button><p v-if="importNotice" role="status">{{ importNotice }}</p><p>数据只保存在当前浏览器和当前地址，可通过 JSON 备份手动迁移。手动结果不代表 OJ 官方判题。</p></article><section class="more-section"><button class="secondary-button" @click="switchTab('review')">查看训练档案</button><button class="secondary-button coach-entry" @click="navigate('#/profile/coach')">AI 教练</button></section></ProfilePage>
     </main>
   </div></AppShell>
 </template>
