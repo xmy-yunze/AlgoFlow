@@ -1,12 +1,31 @@
 <script setup>
+import Ring from './Ring.vue'
 import { computed } from 'vue'
-import { dailyActivity } from '../lib/dailyActivity.js'
-const props = defineProps({ sessions: { type: Array, default: () => [] }, date: String })
-const activity = computed(() => dailyActivity(props.sessions, props.date))
+const props = defineProps({ activity: Object, date: String })
+const greeting = computed(() => {
+  const hour = new Date().getHours()
+  return hour < 6 ? '夜深了' : hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
+})
+defineEmits(['calendar'])
 </script>
 <template>
-<aside class="study-tip"><span class="tip-icon" aria-hidden="true">◎</span><div><strong>今日已练习 {{ activity.todayPracticed }} 道 · 连续 {{ activity.streak }} 天</strong><p>保持节奏，认真理解每一道题。</p></div></aside>
+  <header class="hero" :class="{ done: activity.todayPracticed }">
+    <button @click="$emit('calendar')" aria-label="查看训练日历" aria-haspopup="dialog">
+      {{ date }}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4" /></svg>
+    </button>
+    <h1>{{ greeting }}，{{ activity.todayPracticed ? '真棒！' : '来练题' }}</h1>
+    <div class="streak">
+      <Ring :value="activity.todayPracticed" :total="1">{{ activity.todayPracticed }}/1</Ring>
+      <div>
+        <b
+          ><svg viewBox="0 0 30 36" aria-hidden="true">
+            <path fill="#ff8238" d="M14 0Q24 7 22 17Q26 15 26 11C40 42 -8 44 3 14Q5 19 8 19Q6 13 14 0" />
+            <path fill="#ffe35b" d="M14 12C15 20 5 21 9 30Q15 38 21 30Q25 23 14 12" /></svg
+          >{{ activity.streak }} 天</b
+        >
+        <p>连续打卡 · {{ activity.todayPracticed ? '今日目标已完成' : '每日目标 1 题' }}</p>
+      </div>
+    </div>
+  </header>
 </template>
-<style scoped>
-.study-tip{display:flex;align-items:center;gap:12px;border:1px solid #E8ECF4;border-radius:16px;background:white;padding:14px 16px;margin:0 0 18px}.tip-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#F0EDFF;color:#6658DB;font-size:24px;flex-shrink:0}.study-tip strong{font-size:12.5px}.study-tip p{font-size:11.5px;color:#68768D;line-height:1.6;margin:3px 0 0}
-</style>

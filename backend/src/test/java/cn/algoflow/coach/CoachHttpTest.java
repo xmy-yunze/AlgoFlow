@@ -6,12 +6,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-@SpringBootTest
+@SpringBootTest(properties = {"RADEON_API_KEY=", "coach.mock=false"})
 @AutoConfigureMockMvc
 class CoachHttpTest {
     @Autowired MockMvc mvc;
     @Test void emptyAnalysisAndHealth() throws Exception {
-        mvc.perform(get("/api/health")).andExpect(status().isOk()).andExpect(jsonPath("$.mock").value(true));
+        mvc.perform(get("/api/health")).andExpect(status().isOk()).andExpect(jsonPath("$.mock").value(true))
+            .andExpect(jsonPath("$.modelConfigured").value(false));
         mvc.perform(post("/api/coach/analysis").contentType("application/json").content("{\"sessions\":[],\"futureField\":true}"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.mode").value("RULE_FALLBACK"));
     }
@@ -47,5 +48,16 @@ class CoachHttpTest {
                 .header("Access-Control-Request-Method","POST").header("Access-Control-Request-Headers","Content-Type, Accept"))
                 .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin",origin))
                 .andExpect(header().string("Access-Control-Allow-Headers",org.hamcrest.Matchers.containsString("Accept")));
+    }
+
+    @Test void chatWithoutKeyAndInvalidRole() throws Exception {
+        String body = """
+            {"messages":[{"role":"user","content":"提示"}],"context":{"page":"today","problemId":"LUOGU:P2249"}}
+            """;
+        mvc.perform(post("/api/coach/chat").contentType("application/json").content(body))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.mode").value("RULE_FALLBACK"))
+            .andExpect(jsonPath("$.reply").isNotEmpty());
+        mvc.perform(post("/api/coach/chat").contentType("application/json").content(body.replace("user","system")))
+            .andExpect(status().isBadRequest());
     }
 }

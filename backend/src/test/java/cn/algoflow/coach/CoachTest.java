@@ -89,7 +89,7 @@ class CoachTest {
         var patterns=service.analysis(request(List.of(row))).errorPatterns();
         assertThat(patterns).hasSize(5);
         assertThat(patterns.stream().map(ErrorPattern::advice).distinct().count()).isEqualTo(5);
-        assertThat(new CoachController(service,false,true).health())
+        assertThat(new CoachController(new CoachModel(service, catalog(), java.util.UUID.randomUUID().toString(), false, "test", "http://127.0.0.1")).health())
             .containsEntry("mock",false).containsEntry("modelConfigured",true);
     }
 }

@@ -73,7 +73,10 @@ public class CoachService {
                 s.review().contains(p.id())?"巩固待复习题":s.latest().containsKey(p.id())?"优先修复未通过题":newReason(p, r, weak)))
             .toList();
     }
-    public Recommendation recommend(Request r) { return new Recommendation("RULE_FALLBACK",candidates(r).stream().limit(r.count()==null?3:r.count()).toList()); }
+    public Recommendation recommend(Request r) { return recommend(r, candidates(r)); }
+    Recommendation recommend(Request r, List<Item> pool) {
+        return new Recommendation("RULE_FALLBACK", pool.stream().limit(r.count()==null?3:r.count()).toList());
+    }
     public Plan plan(Request r) {
         if (r.minutesPerDay()==null) throw new IllegalArgumentException("minutesPerDay 必填，范围 1–480");
         List<Item> candidates = candidates(r);

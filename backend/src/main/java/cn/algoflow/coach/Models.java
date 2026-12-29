@@ -27,4 +27,13 @@ public final class Models {
     public record Task(String problemId, String action, String reason, int estimatedMinutes) {}
     public record Day(int day, List<Task> tasks) {}
     public record Plan(String mode, List<Day> days) {}
+
+    public record Message(@NotBlank @Pattern(regexp="user|assistant") String role,
+                          @NotBlank @Size(max=16000) String content) {}
+    public record Context(@NotBlank @Size(max=120) String page, String problemId,
+                          @Size(max=10000) List<@NotNull @Valid Session> sessions,
+                          List<String> legacyCompletedIds) {}
+    public record ChatRequest(@NotEmpty @Size(max=30) List<@NotNull @Valid Message> messages,
+                              @NotNull @Valid Context context) {}
+    public record ChatReply(String mode, String reply) {}
 }
