@@ -1439,3 +1439,19 @@ body:has(.chat:not([style*='display: none'])):not(:has(.detail-page)) {
 .training-controls small {
   line-height: 20px;
 }
+.coach-status {
+  color: var(--muted);
+}
+.coach-status[data-status="唤醒中"] {
+  color: var(--warning);
+}
+.coach-status[data-status="在线"] {
+  color: var(--success);
+}
+.chat-retry {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: white;
+}

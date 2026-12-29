@@ -1,6 +1,6 @@
 // AI 教练后端接口封装。不包含任何密钥。
 const BASE = (import.meta.env?.VITE_COACH_API_BASE || 'http://localhost:8080').replace(/\/+$/, '').replace(/\/api$/i, '')
-const TIMEOUT_MS = 135000
+const TIMEOUT_MS = 150000
 export const NOTE_LIMIT = 200
 
 // 预留约 1 分钟唤醒服务，再等待模型生成和完整响应体读取；可传入外部 signal 由调用方取消。

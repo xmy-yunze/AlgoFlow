@@ -1,11 +1,13 @@
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue'
+import { useCoachHealth } from '../lib/useCoach.js'
 import { problems } from '../data/problems.js'
 import { analysis, buildCoachPayload, recommend, reviewPlan } from '../lib/coachApi.js'
 
 const props = defineProps({ state: { type: Object, required: true } })
 const emit = defineEmits(['back', 'open-problem'])
 
+const { status } = useCoachHealth()
 const planStart = ref(new Date())
 function dayLabel(day) {
   const date = new Date(planStart.value)
@@ -81,6 +83,7 @@ const openProblem = (item) => emit('open-problem', { problemId: item.problemId, 
     </button>
     <header class="page-header">
       <h1>总结建议</h1>
+      <small class="coach-status" :data-status="status" role="status">● DeepSeek {{ status }}</small>
       <p class="page-subtitle">基于 {{ sessionCount }} 条训练记录生成个性化建议</p>
     </header>
     <p v-if="!sessionCount" class="coach-empty">还没有训练记录，也可以先生成新题推荐。</p>
@@ -134,7 +137,7 @@ const openProblem = (item) => emit('open-problem', { problemId: item.problemId, 
         </svg>
         {{ loading ? '生成中…' : '生成教练建议' }}
       </button>
-      <p v-if="loading" class="coach-wait" role="status">正在分析训练档案。服务唤醒中，首次约 1 分钟</p>
+      <p v-if="loading" class="coach-wait" role="status">正在分析训练档案…{{ status === '唤醒中' ? '服务唤醒中，首次约 1 分钟…' : '' }}</p>
     </div>
     <div v-if="error" class="coach-error" role="alert">
       <p>{{ error }}</p>
