@@ -240,6 +240,7 @@ svg {
   .library-search,
   .stack,
   .data-card,
+  .backup-import,
   .coach-skeleton
 ) {
   display: flex;
@@ -458,6 +459,8 @@ svg {
 }
 .streak {
   margin-top: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
 }
 .streak b,
 .coverage b,
@@ -629,16 +632,16 @@ svg {
   font-size: 24px;
   flex: none;
 }
-.green,
+.list-icon.green,
 .difficulty-icon {
   color: #14ac55;
   background: #ddf9ea;
 }
-.orange {
+.list-icon.orange {
   color: var(--warning);
   background: #fff3df;
 }
-.more-section button:last-child .list-icon {
+.list-icon.blue {
   color: #3783ee;
   background: #e6f1ff;
 }
@@ -859,9 +862,15 @@ textarea,
   color: var(--text-1);
   padding: 8px 12px;
 }
+.filter-grid :is(.smooth-trigger, .smooth-panel) {
+  border-color: #b9b9ca;
+}
+.filter-grid .smooth-trigger[aria-expanded='true'] {
+  border-color: var(--accent);
+}
 .smooth-panel {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 4px);
   z-index: 5;
   box-shadow: var(--shadow-1);
 }
@@ -1213,6 +1222,10 @@ dialog p {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 16px clamp(4px, calc((100vw - 308px) / 2), 20px) 24px;
+}
+.sheet-content:has(.calendar-panel) {
+  /* Keep seven 44px columns inside the sheet, including at odd widths. */
+  padding-inline: clamp(0px, (100% - 7 * 44px) / 2, 20px);
 }
 .topic-level-heading,
 .whole-topic {

@@ -42,12 +42,23 @@ class CoachHttpTest {
             .andExpect(status().isOk()).andExpect(jsonPath("$.summary").value(org.hamcrest.Matchers.containsString("1 条记录对应题目不在题库")))
             .andExpect(jsonPath("$.weakTopics").isEmpty());
     }
-    @Test void loopbackCorsPreflight() throws Exception {
-        for (String origin : new String[]{"http://127.0.0.1:5173","https://127.0.0.1:43210"})
+    @Test void allowedCorsPreflight() throws Exception {
+        for (String origin : new String[]{"http://127.0.0.1:5173","https://127.0.0.1:43210",
+                "https://algo-flow-mauve.vercel.app","http://localhost:5173","http://192.168.1.2:5173",
+                "http://10.1.2.3:5173","http://172.31.0.1:5173"})
             mvc.perform(options("/api/coach/analysis").header("Origin",origin)
                 .header("Access-Control-Request-Method","POST").header("Access-Control-Request-Headers","Content-Type, Accept"))
                 .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin",origin))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Credentials"))
                 .andExpect(header().string("Access-Control-Allow-Headers",org.hamcrest.Matchers.containsString("Accept")));
+    }
+
+    @Test void rejectUntrustedCorsPreflight() throws Exception {
+        for (String origin : new String[]{"https://other.vercel.app","http://192.168.1.2.example.org:5173",
+                "http://172.32.0.1:5173","http://10.0.0.1:9999"})
+            mvc.perform(options("/api/coach/chat").header("Origin",origin)
+                .header("Access-Control-Request-Method","POST"))
+                .andExpect(status().isForbidden()).andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
     }
 
     @Test void chatWithoutKeyAndInvalidRole() throws Exception {

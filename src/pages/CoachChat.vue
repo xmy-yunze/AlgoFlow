@@ -5,7 +5,8 @@ import { buildCoachPayload, chat, health } from '../lib/coachApi.js'
 
 const props = defineProps({ active: Boolean, state: Object, context: Object })
 defineEmits(['summary'])
-const online = ref(false),
+const checking = ref(false),
+  online = ref(false),
   messages = ref([]),
   draft = ref(''),
   pending = ref(false)
@@ -31,12 +32,18 @@ watch(
   (active, _, cleanup) => {
     if (!active) return
     const check = new AbortController()
+    checking.value = false
     async function refresh() {
+      if (checking.value) return
+      checking.value = true
       try {
         const status = await health(check.signal)
+        if (check.signal.aborted) return
         online.value = status.status === 'UP' && status.modelConfigured && !status.mock
       } catch {
         if (!check.signal.aborted) online.value = false
+      } finally {
+        if (!check.signal.aborted) checking.value = false
       }
     }
     refresh()
@@ -87,7 +94,10 @@ async function send(text) {
       controller.signal,
     )
     if (!reply) throw new Error('教练没有返回内容，请再试一次。')
-    if (!controller.signal.aborted) messages.value.push({ role: 'assistant', content: reply, mode })
+    if (!controller.signal.aborted) {
+      if (mode === 'AI') online.value = true
+      messages.value.push({ role: 'assistant', content: reply, mode })
+    }
   } catch (error) {
     if (!controller.signal.aborted) {
       online.value = false
@@ -108,7 +118,8 @@ defineExpose({ send })
       <span class="avatar"><Bolt /></span>
       <div>
         <h1>AI 教练</h1>
-        <small :class="{ success: online }">● DeepSeek {{ online ? '在线' : '离线' }}</small>
+        <small v-if="checking" role="status">服务唤醒中，首次约 1 分钟</small>
+        <small v-else :class="{ success: online }">● DeepSeek {{ online ? '在线' : '离线' }}</small>
       </div>
       <button class="summary-link" @click="$emit('summary')">总结建议</button>
     </header>
@@ -135,7 +146,7 @@ defineExpose({ send })
         <small v-if="m.title">{{ m.title }}</small
         ><small v-if="m.mode === 'RULE_FALLBACK'">规则版</small>{{ m.content }}
       </p>
-      <p v-if="pending" class="bubble"><span class="coach-spinner" /> 正在思考…</p>
+      <p v-if="pending" class="bubble"><span class="coach-spinner" /> {{ !checking && !online ? '服务唤醒中，首次约 1 分钟' : '正在思考…' }}</p>
     </div>
     <button v-if="messages.length" class="clear-chat" @click="clear">清空对话</button>
     <form class="composer" @submit.prevent="send(draft)">

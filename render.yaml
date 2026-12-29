@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: algoflow-coach
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: RADEON_API_KEY
+        sync: false
+      - key: COACH_MODEL
+        value: DeepSeek-V4.1-Flash

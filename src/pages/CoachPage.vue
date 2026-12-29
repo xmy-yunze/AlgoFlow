@@ -134,7 +134,7 @@ const openProblem = (item) => emit('open-problem', { problemId: item.problemId, 
         </svg>
         {{ loading ? '生成中…' : '生成教练建议' }}
       </button>
-      <p v-if="loading" class="coach-wait" role="status">正在分析训练档案，通常需要几秒到一分钟</p>
+      <p v-if="loading" class="coach-wait" role="status">正在分析训练档案。服务唤醒中，首次约 1 分钟</p>
     </div>
     <div v-if="error" class="coach-error" role="alert">
       <p>{{ error }}</p>

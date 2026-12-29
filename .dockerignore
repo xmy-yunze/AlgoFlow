@@ -1,0 +1,16 @@
+**
+!backend/gradlew
+!backend/build.gradle
+!backend/settings.gradle
+!backend/gradle/wrapper/gradle-wrapper.jar
+!backend/gradle/wrapper/gradle-wrapper.properties
+!backend/src/main/java/**/*.java
+!backend/src/main/resources/application.properties
+!backend/src/main/resources/topic-names.json
+!src/data/problem-catalog.json
+AlgoFlow-爬虫/
+node_modules/
+docs/
+.git/
+backend/build/
+**/.env*

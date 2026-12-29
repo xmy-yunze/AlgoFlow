@@ -322,7 +322,7 @@ function exportArchive() {
 const todayOverview = computed(() => learningStatistics(state.value.sessions ?? [], date.value))
 const detail = ref(null)
 const topicStatsOpen = ref(false)
-const coachOpen = ref(false)
+const summaryOpen = ref(false)
 const chatPage = ref(null)
 const chatContext = ref({ page: 'coach' })
 function askCoach(question = '') {
@@ -338,9 +338,7 @@ function askCoach(question = '') {
     problemId: problem?.id,
     title: problem?.title,
   }
-  if (!navigate('#/coach')) return
-  coachOpen.value = false
-  chatContext.value = context
+  if (!navigate('#/coach', { context })) return
   if (question) nextTick(() => chatPage.value.send(question))
 }
 const activeTab = ref('today')
@@ -393,13 +391,16 @@ let acceptedUrl = window.location.hash
 let acceptedState = window.history.state
 function applyRoute() {
   refreshDay()
-  if (location.hash === '#/profile/coach') history.replaceState(history.state, '', '#/coach')
+  if (/^#\/profile\/coach\/?(?:\?|$)/.test(location.hash)) {
+    history.replaceState(history.state, '', '#/coach')
+  }
   const [path, query = ''] = window.location.hash.replace(/^#\/?/, '').split('?')
   const [tab, view] = path.split('/')
   activeTab.value = ['today', 'practice', 'coach', 'review', 'profile'].includes(tab) ? tab : 'today'
   browsingLibrary.value = activeTab.value === 'practice' && view === 'library'
   topicStatsOpen.value = activeTab.value === 'profile' && view === 'topics'
-  coachOpen.value = tab === 'coach' && !!history.state?.summary
+  summaryOpen.value = tab === 'coach' && !!history.state?.summary
+  if (tab === 'coach') chatContext.value = history.state?.coachContext ?? { page: 'coach' }
   const enteringSettings = activeTab.value === 'today' && view === 'settings'
   if (enteringSettings && !trainingSettingsOpen.value) trainingMessage.value = ''
   trainingSettingsOpen.value = enteringSettings
@@ -440,11 +441,16 @@ watch(
 function mayLeave() {
   return !formDirty.value || window.confirm('训练记录尚未保存，确定放弃修改？')
 }
-function navigate(url, summary = false) {
+function navigate(url, { summary = false, context = chatContext.value } = {}) {
   if (!mayLeave()) return
   rememberUI()
   const ui = window.history.state?.ui
-  window.history.pushState({ ui: url.startsWith('#/coach') ? { ...ui, scroll: 0 } : ui, summary }, '', url)
+  const entry = { ui, summary }
+  if (url.startsWith('#/coach')) {
+    entry.ui = { ...ui, scroll: 0 }
+    entry.coachContext = { ...context }
+  }
+  window.history.pushState(entry, '', url)
   applyRoute()
   window.scrollTo(0, 0)
   return true
@@ -456,7 +462,7 @@ function switchTab(tab) {
     browsingLibrary.value ||
     trainingSettingsOpen.value ||
     topicStatsOpen.value ||
-    coachOpen.value
+    summaryOpen.value
   )
     navigate(`#/${tab}`)
 }
@@ -491,7 +497,7 @@ function openCoachProblem({ problemId, reason: why }) {
   detail.value = { problem, source: 'coach', explanation: why || problem.focus }
   recordNotice.value = ''
   recordError.value = ''
-  navigate(routeFor('problem'), true)
+  navigate(routeFor('problem'), { summary: true })
 }
 function openRecording(session = null) {
   recordError.value = ''
@@ -501,7 +507,7 @@ function closeRecording() {
   navigate(routeFor('problem'))
 }
 function closeDetail() {
-  if (detail.value?.source === 'coach') return navigate('#/coach', true)
+  if (detail.value?.source === 'coach') return navigate('#/coach', { summary: true })
   navigate(detail.value?.source === 'library' ? '#/practice/library' : routeBase())
 }
 function onNavigation() {
@@ -839,19 +845,19 @@ watch([activeTab, detail, trainingSettingsOpen], () => {
         </section>
         <CoachChat
           ref="chatPage"
-          v-show="activeTab === 'coach' && !coachOpen"
-          :active="activeTab === 'coach' && !coachOpen && !detail"
+          v-show="activeTab === 'coach' && !summaryOpen"
+          :active="activeTab === 'coach' && !summaryOpen && !detail"
           :state="state"
           :context="chatContext"
-          @summary="navigate('#/coach', true)"
+          @summary="navigate('#/coach', { summary: true })"
         />
         <CoachPage
-          v-if="coachOpen"
+          v-if="summaryOpen"
           :state="state"
           @back="navigate('#/coach')"
           @open-problem="openCoachProblem"
         />
-        <ProfilePage v-show="activeTab === 'profile' && !topicStatsOpen && !coachOpen">
+        <ProfilePage v-show="activeTab === 'profile' && !topicStatsOpen && !summaryOpen">
           <header class="page-header"><h1>我的</h1></header>
           <div class="identity">
             <span class="avatar"><Bolt /></span>
@@ -881,7 +887,7 @@ watch([activeTab, detail, trainingSettingsOpen], () => {
               </span>
               <span class="list-chevron" aria-hidden="true">›</span>
             </button>
-            <button class="list-row coach-entry" @click="askCoach()">
+            <button class="list-row coach-entry" @click="switchTab('coach')">
               <span class="list-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -908,7 +914,7 @@ watch([activeTab, detail, trainingSettingsOpen], () => {
               <span class="list-chevron" aria-hidden="true">›</span>
             </button>
             <button class="list-row" @click="navigate('#/today/settings')">
-              <span class="list-icon">
+              <span class="list-icon blue">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
                   <circle cx="16" cy="6" r="2" />
